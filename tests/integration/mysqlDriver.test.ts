@@ -127,7 +127,7 @@ describe.skipIf(!available)('MySQLDriver (integration)', () => {
   it('throws ConnectionError when used after disconnect', async () => {
     const isolated = new RevertDB({
       driver: 'mysql',
-      connection: { ...testConnection, database: 'revertdb_test' },
+      connection: { ...testConnection },
     });
     await isolated.connect();
     await isolated.disconnect();

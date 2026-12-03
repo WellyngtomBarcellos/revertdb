@@ -16,6 +16,9 @@ First release: Git-like history and undo for MySQL 8.4+ / InnoDB.
 - `RevertDB` entry point with validated `RevertDBConfig` (`driver: 'mysql'`).
 - `MySQLDriver` — pooled connections, transaction support, `execute()`
   (prepared statements) and `query()` protocols, `ping`-verified `connect()`.
+- `allowPublicKeyRetrieval` connection option (default `true`) so MySQL 8's
+  `caching_sha2_password` works over plain TCP out of the box (cold auth
+  cache / after server restarts); set `false` to require TLS.
 - Typed exception hierarchy extending `RevertDBError` with stable `code`s
   (`E_CONFIG`, `E_VALIDATION`, `E_CONNECTION`, `E_QUERY`, `E_TRACKING`,
   `E_TABLE_NOT_FOUND`, `E_CONFLICT`, `E_UNDO_NOT_FOUND`).
@@ -68,6 +71,8 @@ First release: Git-like history and undo for MySQL 8.4+ / InnoDB.
 - GitHub Actions CI (Node 20/22/24, MySQL 8.4 service, full gate).
 - `docs/api.md` — complete public API reference.
 - Runnable `examples/` against the Docker test database.
+- Required-privileges documentation (global `CREATE`, `revertdb.*` DML,
+  `TRIGGER`, `log_bin_trust_function_creators`) in README and API reference.
 
 ### Known limitations
 

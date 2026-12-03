@@ -13,13 +13,28 @@ export interface MySQLConnectionOptions {
   connectionLimit?: number;
   /** Connection timeout in milliseconds. Default: 10_000. */
   connectTimeoutMs?: number;
+  /**
+   * Allow retrieving the server's RSA public key during
+   * `caching_sha2_password` full authentication over plain TCP (MySQL 8
+   * default auth plugin). Default: `true` so connections work out of the
+   * box. Set `false` to require TLS (`ssl`) or a pinned `serverPublicKey`
+   * instead — recommended on untrusted networks, where a MITM could
+   * otherwise substitute the key and recover the password.
+   */
+  allowPublicKeyRetrieval?: boolean;
 }
 
 /** Options after validation and default resolution. */
 export type NormalizedMySQLConnectionOptions = Required<
   Pick<
     MySQLConnectionOptions,
-    'host' | 'port' | 'user' | 'database' | 'connectionLimit' | 'connectTimeoutMs'
+    | 'host'
+    | 'port'
+    | 'user'
+    | 'database'
+    | 'connectionLimit'
+    | 'connectTimeoutMs'
+    | 'allowPublicKeyRetrieval'
   >
 > & { password: string };
 
@@ -61,6 +76,12 @@ export function normalizeConnectionOptions(
   if (options?.password !== undefined && typeof options.password !== 'string') {
     failures.push('"password" must be a string');
   }
+  if (
+    options?.allowPublicKeyRetrieval !== undefined &&
+    typeof options.allowPublicKeyRetrieval !== 'boolean'
+  ) {
+    failures.push('"allowPublicKeyRetrieval" must be a boolean');
+  }
   if (failures.length > 0) {
     throw new ConfigurationError(`Invalid MySQL connection options: ${failures.join('; ')}`);
   }
@@ -72,5 +93,6 @@ export function normalizeConnectionOptions(
     database: options.database,
     connectionLimit: options.connectionLimit ?? 10,
     connectTimeoutMs: options.connectTimeoutMs ?? 10_000,
+    allowPublicKeyRetrieval: options.allowPublicKeyRetrieval ?? true,
   };
 }

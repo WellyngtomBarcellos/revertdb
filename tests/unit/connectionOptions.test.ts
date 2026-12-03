@@ -15,6 +15,7 @@ describe('normalizeConnectionOptions', () => {
       database: 'app',
       connectionLimit: 10,
       connectTimeoutMs: 10_000,
+      allowPublicKeyRetrieval: true,
     });
   });
 
@@ -24,10 +25,12 @@ describe('normalizeConnectionOptions', () => {
       port: 33061,
       connectionLimit: 5,
       connectTimeoutMs: 2000,
+      allowPublicKeyRetrieval: false,
     });
     expect(result.port).toBe(33061);
     expect(result.connectionLimit).toBe(5);
     expect(result.connectTimeoutMs).toBe(2000);
+    expect(result.allowPublicKeyRetrieval).toBe(false);
   });
 
   it('defaults missing password to empty string', () => {
@@ -44,6 +47,7 @@ describe('normalizeConnectionOptions', () => {
     [{ ...valid, port: 1.5 }, 'port'],
     [{ ...valid, connectionLimit: 0 }, 'connectionLimit'],
     [{ ...valid, connectTimeoutMs: -1 }, 'connectTimeoutMs'],
+    [{ ...valid, allowPublicKeyRetrieval: 'yes' as unknown as boolean }, 'allowPublicKeyRetrieval'],
   ])('rejects invalid options (%#)', (options, expectedInMessage) => {
     expect(() => normalizeConnectionOptions(options)).toThrow(ConfigurationError);
     expect(() => normalizeConnectionOptions(options)).toThrow(expectedInMessage);

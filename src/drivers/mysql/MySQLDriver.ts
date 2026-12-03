@@ -80,6 +80,7 @@ export class MySQLDriver implements DatabaseDriver {
       database: this.options.database,
       connectionLimit: this.options.connectionLimit,
       connectTimeout: this.options.connectTimeoutMs,
+      allowPublicKeyRetrieval: this.options.allowPublicKeyRetrieval,
       // supportBigNumbers keeps unsafe BIGINT/DECIMAL exact (as strings) while
       // regular integers stay numbers; bigNumberStrings must stay false because
       // it would stringify every integer column.

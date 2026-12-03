@@ -149,10 +149,30 @@ interface MySQLConnectionOptions {
   database: string; // default schema for bare table names
   connectionLimit?: number; // pool size, default 10
   connectTimeoutMs?: number; // default 10_000
+  allowPublicKeyRetrieval?: boolean; // default true (see below)
 }
 ```
 
 Invalid configuration throws `ConfigurationError` (`E_CONFIG`) at construction.
+
+### `allowPublicKeyRetrieval`
+
+MySQL 8's default auth plugin, `caching_sha2_password`, needs the server's
+RSA public key for full authentication over plain TCP (first connection after
+a server restart, cold auth cache). The driver defaults this to `true` so
+connections work out of the box; set `false` to require TLS (`ssl`) or a
+pinned `serverPublicKey` instead — recommended on untrusted networks, where a
+MITM could otherwise substitute the key and recover the password.
+
+### Required privileges
+
+See the [README](../README.md#required-mysql-privileges) for the full table.
+In short: global `CREATE` (history schema), `SELECT/INSERT/UPDATE/DELETE` on
+`revertdb.*`, and `TRIGGER` + normal DML on the tracked schema. With binary
+logging enabled (MySQL 8 default), trigger creation without `SUPER` also
+requires the server setting `log_bin_trust_function_creators = 1`
+(`SET PERSIST log_bin_trust_function_creators = 1;`), otherwise `track()`
+fails with errno 1419.
 
 ---
 

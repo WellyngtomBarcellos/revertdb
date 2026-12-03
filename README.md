@@ -34,6 +34,32 @@ npm install revertdb
 
 Requires Node.js ≥ 20 and a MySQL 8.4+ server (InnoDB).
 
+## Required MySQL privileges
+
+RevertDB keeps its history in a dedicated `revertdb` schema and installs
+capture triggers on the tables you track, so the connecting user needs:
+
+| Scope          | Privileges                                                    | Why                                        |
+| -------------- | ------------------------------------------------------------- | ------------------------------------------ |
+| global (`*.*`) | `CREATE`                                                      | create the `revertdb` history schema       |
+| `revertdb.*`   | `SELECT, INSERT, UPDATE, DELETE`                              | history, change sets and tracking registry |
+| tracked schema | `SELECT, INSERT, UPDATE, DELETE`, `TRIGGER`, `CREATE`, `DROP` | capture triggers + your app's normal DML   |
+
+```sql
+GRANT CREATE ON *.* TO 'app'@'%';
+GRANT SELECT, INSERT, UPDATE, DELETE ON revertdb.* TO 'app'@'%';
+```
+
+Two server-side gotchas (both hit in real setups):
+
+- **Binary logging** (on by default in MySQL 8): creating triggers without
+  `SUPER` requires `log_bin_trust_function_creators = 1`, otherwise `track()`
+  fails with errno 1419. As an admin: `SET PERSIST log_bin_trust_function_creators = 1;`
+- **`caching_sha2_password`** (default in MySQL 8): full authentication over
+  plain TCP needs the server's RSA public key. The driver sets
+  `allowPublicKeyRetrieval: true` by default so this works out of the box;
+  pass `allowPublicKeyRetrieval: false` to require TLS instead.
+
 ## Quick start
 
 Connection settings come from the environment — copy the template and edit it
