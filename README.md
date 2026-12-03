@@ -174,6 +174,15 @@ npm run test:db:down      # stop and remove the container
 npm run verify            # typecheck + lint + format:check + test + build
 ```
 
+Enable/change capture on your application tables straight from the terminal
+(uses `DB_*` from `.env`):
+
+```bash
+npm run track                     # inventory: tables, PKs, tracked status
+npm run track -- users posts      # install capture triggers
+npm run track -- --untrack posts  # remove capture (history is preserved)
+```
+
 Integration tests are skipped automatically when the test database is unreachable,
 so `npm test` stays green without Docker.
 

@@ -54,7 +54,8 @@
     "verify": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run build",
     "prepublishOnly": "npm run verify",
     "example:basic": "npm run build && node examples/basic.mjs",
-    "example:conflict": "npm run build && node examples/conflict.mjs"
+    "example:conflict": "npm run build && node examples/conflict.mjs",
+    "track": "npm run build && node scripts/track.mjs"
   },
   "dependencies": {
     "mysql2": "^3.26.1"

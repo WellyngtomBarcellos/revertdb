@@ -71,6 +71,8 @@ First release: Git-like history and undo for MySQL 8.4+ / InnoDB.
 - GitHub Actions CI (Node 20/22/24, MySQL 8.4 service, full gate).
 - `docs/api.md` — complete public API reference.
 - Runnable `examples/` against the Docker test database.
+- `npm run track` CLI — inventory application tables (rows, PK, tracked
+  status) and enable/remove capture from the terminal (`DB_*` from `.env`).
 - Required-privileges documentation (global `CREATE`, `revertdb.*` DML,
   `TRIGGER`, `log_bin_trust_function_creators`) in README and API reference.
 
