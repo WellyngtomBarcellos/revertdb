@@ -262,7 +262,13 @@ driver except at the composition root (`RevertDB` constructor selects the driver
   UNTRACKED_TABLE aborting the set, unknown/empty/fully-reverted sets,
   equal-timestamp self-FK insert undone children-first, cross-table
   parent/child set.
-- **Phase 5 — DX (next)**: docs, examples, npm publish, CI/CD.
+- **Phase 5 — DX ✅**: public GitHub repo (`WellyngtomBarcellos/revertdb`) with
+  GitHub Actions CI (Node 20/22/24 matrix, MySQL 8.4 container, full gate:
+  typecheck → lint → format → test → build), `docs/api.md` (complete public API
+  reference), `CHANGELOG.md`, runnable `examples/` (basic walkthrough +
+  conflict/force demo) and npm packaging readiness (`repository`/`keywords`,
+  `verify` + `prepublishOnly` gates, `npm pack` validated). Publishing to npm
+  (`npm login` + `npm publish`) is intentionally deferred — no tokens in CI.
 
 ## 8. Testing strategy
 

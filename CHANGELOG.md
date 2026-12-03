@@ -1,0 +1,80 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.1.0] - 2026-12-03
+
+First release: Git-like history and undo for MySQL 8.4+ / InnoDB.
+
+### Added
+
+#### Phase 1 — Foundation
+
+- `RevertDB` entry point with validated `RevertDBConfig` (`driver: 'mysql'`).
+- `MySQLDriver` — pooled connections, transaction support, `execute()`
+  (prepared statements) and `query()` protocols, `ping`-verified `connect()`.
+- Typed exception hierarchy extending `RevertDBError` with stable `code`s
+  (`E_CONFIG`, `E_VALIDATION`, `E_CONNECTION`, `E_QUERY`, `E_TRACKING`,
+  `E_TABLE_NOT_FOUND`, `E_CONFLICT`, `E_UNDO_NOT_FOUND`).
+- Identifier validation (`^[A-Za-z_$][A-Za-z0-9_$]*$`, ≤ 64 chars) for all
+  interpolated SQL identifiers; `revertdb` schema reserved.
+
+#### Phase 2 — Change tracking
+
+- `track()` / `untrack()` / `listTracked()` / `isTracking()` — per-table
+  `INSERT`/`UPDATE`/`DELETE` triggers writing to `revertdb.changes` **in the
+  same transaction** as the DML (a `ROLLBACK` discards history too).
+- `history()` — newest-first queries filtered by table, primary key, period,
+  user, change set, `activeOnly`, `limit`/`offset`; `getChange()` by id.
+- Full column state encodings: `DECIMAL` (precision-safe), `BLOB` → base64,
+  `BIT`, `JSON`, generated columns, composite primary keys.
+- Session context variables `@revertdb_user` and `@revertdb_changeset_id`
+  (same-connection only; see docs/tracking.md).
+
+#### Phase 3 — Undo engine
+
+- `preview()` — read-only analysis: compensating action, `canUndo`, conflict,
+  current and projected row states.
+- `undo()` — atomic compensating revert (`INSERT ↔ DELETE`, `UPDATE` → restore)
+  with optimistic conflict detection: `ALREADY_REVERTED`, `TABLE_MISSING`,
+  `UNTRACKED_TABLE`, `ROW_MISSING`, `ROW_EXISTS`, `STATE_DIVERGED`.
+  Nothing is mutated when a conflict is thrown.
+- `undoLast()` — revert the most recent active change.
+- `strategy: 'force'` opt-in to bypass divergence checks; deadlock/lock-wait
+  retry; compensations sealed as reverted inside the same transaction.
+
+#### Phase 4 — ChangeSets
+
+- `runChangeSet(label, fn)` — groups every change captured inside `fn(tx)` into
+  one revertible unit persisted atomically with the DML; session tag cleaned up
+  in `finally`.
+- `undoChangeSet(id)` — reverts the whole set in **one transaction**:
+  - FK-aware ordering (Kahn) so each compensation keeps foreign keys valid,
+    including self-references with equal statement-scoped timestamps;
+  - already-reverted changes are skipped (partially applied sets are resumable);
+  - mid-set conflict rolls the entire batch back;
+  - returns one `UndoPreview` per change, newest first.
+- `UndoExecutor.executeBatch()` — batched compensations with
+  `mode: 'throw' | 'skip'` and row-level recheck of `reverted_at_us`.
+- `MySQLForeignKeyInspector` — FK relations from `information_schema`
+  (composite constraints, row-constructor lookup).
+- `saveChangeSet()` accepts an optional executor for transactional persistence.
+
+#### DX (phase 5, in progress)
+
+- GitHub Actions CI (Node 20/22/24, MySQL 8.4 service, full gate).
+- `docs/api.md` — complete public API reference.
+- Runnable `examples/` against the Docker test database.
+
+### Known limitations
+
+- MySQL 8.4 / InnoDB only; capture is opt-in per table.
+- Cascaded foreign key actions do not fire triggers (MySQL behavior) — child
+  rows changed by `ON DELETE CASCADE`/`ON UPDATE CASCADE` are not captured.
+- Session variables do not cross pooled connections (handled by
+  `runChangeSet`; see docs/tracking.md).
+
+[0.1.0]: https://github.com/WellyngtomBarcellos/revertdb/releases/tag/v0.1.0

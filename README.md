@@ -1,5 +1,9 @@
 # RevertDB
 
+[![CI](https://github.com/WellyngtomBarcellos/revertdb/actions/workflows/ci.yml/badge.svg)](https://github.com/WellyngtomBarcellos/revertdb/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Node.js](https://img.shields.io/badge/node-%E2%89%A520-brightgreen.svg)](https://nodejs.org)
+
 **A version history for your database.**
 
 RevertDB is a TypeScript library that adds Git-like history and undo to relational databases.
@@ -14,13 +18,13 @@ silently overwrites someone else's work.
 
 ## Status
 
-| Phase | Scope                                       | Status     |
-| ----- | ------------------------------------------- | ---------- |
-| 1     | Foundation (config, driver, contracts)      | ✅ done    |
-| 2     | Change tracking (triggers, history queries) | ✅ done    |
-| 3     | Undo engine (compensating ops, preview)     | ✅ done    |
-| 4     | ChangeSets (group revert, FK ordering)      | ✅ done    |
-| 5     | DX (docs, examples, npm, CI)                | ⏳ planned |
+| Phase | Scope                                       | Status  |
+| ----- | ------------------------------------------- | ------- |
+| 1     | Foundation (config, driver, contracts)      | ✅ done |
+| 2     | Change tracking (triggers, history queries) | ✅ done |
+| 3     | Undo engine (compensating ops, preview)     | ✅ done |
+| 4     | ChangeSets (group revert, FK ordering)      | ✅ done |
+| 5     | DX (docs, examples, CI)                     | ✅ done |
 
 ## Installation
 
@@ -30,7 +34,7 @@ npm install revertdb
 
 Requires Node.js ≥ 20 and a MySQL 8.4+ server (InnoDB).
 
-## Quick start (Phases 1–4)
+## Quick start
 
 ```ts
 import { RevertDB, ConflictError } from 'revertdb';
@@ -111,9 +115,19 @@ await revert.untrack(['users']); // remove triggers, preserva o histórico
 await revert.disconnect();
 ```
 
-Veja [docs/architecture.md](docs/architecture.md) para o roteiro e as decisões
-(ADRs) e [docs/tracking.md](docs/tracking.md) para detalhes do mecanismo de
-captura.
+Docs:
+
+- [docs/api.md](docs/api.md) — full API reference (config, methods, types, exceptions)
+- [docs/architecture.md](docs/architecture.md) — roadmap and design decisions (ADRs)
+- [docs/tracking.md](docs/tracking.md) — how capture works (triggers, encodings, limits)
+- [CHANGELOG.md](CHANGELOG.md) — release notes
+
+Runnable demos (need the test database running):
+
+```bash
+npm run example:basic     # track → history → preview → undo → change sets
+npm run example:conflict  # STATE_DIVERGED conflict + strategy: 'force'
+```
 
 ## Development
 
@@ -122,9 +136,7 @@ npm install
 npm run test:db:up     # start MySQL 8.4 test container (Docker)
 npm test               # unit + integration tests
 npm run test:db:down   # stop and remove the container
-npm run typecheck
-npm run lint
-npm run build          # ESM + CJS + type declarations in dist/
+npm run verify         # typecheck + lint + format:check + test + build
 ```
 
 Integration tests are skipped automatically when the test database is unreachable,
