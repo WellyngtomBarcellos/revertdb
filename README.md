@@ -36,16 +36,24 @@ Requires Node.js ≥ 20 and a MySQL 8.4+ server (InnoDB).
 
 ## Quick start
 
+Connection settings come from the environment — copy the template and edit it
+once (`.env` is gitignored):
+
+```bash
+cp .env.example .env
+```
+
 ```ts
 import { RevertDB, ConflictError } from 'revertdb';
 
 const revert = new RevertDB({
   driver: 'mysql',
   connection: {
-    host: 'localhost',
-    user: 'root',
-    password: 'secret',
-    database: 'application',
+    host: process.env.DB_HOST ?? 'localhost',
+    port: Number(process.env.DB_PORT ?? 3306),
+    user: process.env.DB_USER ?? 'root',
+    password: process.env.DB_PASSWORD ?? '',
+    database: process.env.DB_NAME ?? 'application',
   },
 });
 
@@ -133,10 +141,11 @@ npm run example:conflict  # STATE_DIVERGED conflict + strategy: 'force'
 
 ```bash
 npm install
-npm run test:db:up     # start MySQL 8.4 test container (Docker)
-npm test               # unit + integration tests
-npm run test:db:down   # stop and remove the container
-npm run verify         # typecheck + lint + format:check + test + build
+cp .env.example .env      # optional — tests/examples default to the compose DB
+npm run test:db:up        # start MySQL 8.4 test container (Docker)
+npm test                  # unit + integration tests
+npm run test:db:down      # stop and remove the container
+npm run verify            # typecheck + lint + format:check + test + build
 ```
 
 Integration tests are skipped automatically when the test database is unreachable,

@@ -5,7 +5,11 @@
  *
  * Requires the test database:  npm run test:db:up
  * Run with:                    npm run example:conflict
+ *
+ * Connection settings come from `.env` (see `.env.example`) and fall back
+ * to the docker-compose test database defaults.
  */
+import 'dotenv/config';
 import { RevertDB, ConflictError } from '../dist/index.js';
 
 const connection = {

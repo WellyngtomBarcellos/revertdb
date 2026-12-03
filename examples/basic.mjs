@@ -5,9 +5,10 @@
  * Requires the test database:  npm run test:db:up
  * Run with:                    npm run example:basic
  *
- * Connection defaults match scripts/docker-compose.test.yml and can be
- * overridden with REVERTDB_TEST_* environment variables.
+ * Connection settings come from `.env` (see `.env.example`) and fall back
+ * to the docker-compose test database defaults.
  */
+import 'dotenv/config';
 import { RevertDB } from '../dist/index.js';
 
 const connection = {
