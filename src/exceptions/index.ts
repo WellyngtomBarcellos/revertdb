@@ -1,0 +1,9 @@
+export { RevertDBError } from './RevertDBError';
+export { ConfigurationError } from './ConfigurationError';
+export { ValidationError } from './ValidationError';
+export { ConnectionError } from './ConnectionError';
+export { QueryError } from './QueryError';
+export { TrackingError } from './TrackingError';
+export { TableNotFoundError } from './TableNotFoundError';
+export { ConflictError } from './ConflictError';
+export { UndoNotFoundError } from './UndoNotFoundError';
