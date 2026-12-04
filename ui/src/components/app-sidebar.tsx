@@ -103,7 +103,10 @@ export function AppSidebar({
               <SidebarMenuButton
                 isActive={activeTable === undefined}
                 tooltip="Histórico completo"
-                onClick={() => onSelectTable(undefined)}
+                onClick={() => {
+                  onSelectView("history")
+                  onSelectTable(undefined)
+                }}
               >
                 <HistoryIcon />
                 <span>Histórico</span>
@@ -112,7 +115,10 @@ export function AppSidebar({
             <SidebarMenuItem>
               <SidebarMenuButton
                 tooltip="Abrir paleta de comandos"
-                onClick={onOpenCommands}
+                onClick={() => {
+                  onSelectView("history")
+                  onOpenCommands()
+                }}
               >
                 <CommandIcon />
                 <span>Comandos</span>
@@ -158,7 +164,10 @@ export function AppSidebar({
                   <SidebarMenuButton
                     isActive={activeTable === full}
                     tooltip={full}
-                    onClick={() => onSelectTable(full)}
+                    onClick={() => {
+                      onSelectView("history")
+                      onSelectTable(full)
+                    }}
                   >
                     <Table2Icon />
                     <span className="truncate">{full}</span>
