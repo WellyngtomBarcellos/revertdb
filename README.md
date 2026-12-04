@@ -154,8 +154,10 @@ O pacote inclui uma interface local para navegar o histórico e restaurar mudan�
 poucos cliques:
 
 ```bash
-npx revertdb-ui
+npx -p revertdb revertdb-ui
 ```
+
+(Se o `revertdb` já estiver instalado no projeto, `npx revertdb-ui` também funciona.)
 
 Ela sobe um servidor em `http://127.0.0.1:3000` usando as variáveis `DB_*` do `.env`
 da pasta atual, e oferece:
