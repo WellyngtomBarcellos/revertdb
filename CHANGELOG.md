@@ -9,6 +9,11 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Adicionado
 
+- Interface web local (`npx revertdb-ui`): lista do histórico com filtros, diff
+  antes/depois por coluna e restauração com poucos cliques, com preview de conflito e
+  opção `force` exibida apenas quando ela é efetiva. Servidor em `127.0.0.1` que
+  serve `ui/dist` e expõe a API JSON (`/api/health`, `/api/tables`, `/api/changes`,
+  `/api/changes/:id`, `POST /api/changes/:id/undo`).
 - `.env.example` incluído no pacote publicado (template das variáveis `DB_*`
   e `REVERTDB_TEST_*`), para quem instalar saber quais variáveis configurar.
 

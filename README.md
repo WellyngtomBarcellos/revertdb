@@ -1,10 +1,8 @@
-# RevertDB
+![Logo](https://i.ibb.co/1kDBsqt/logo-color-complete-2.png)
 
-[![CI](https://github.com/WellyngtomBarcellos/revertdb/actions/workflows/ci.yml/badge.svg)](https://github.com/WellyngtomBarcellos/revertdb/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Node.js](https://img.shields.io/badge/node-%E2%89%A520-brightgreen.svg)](https://nodejs.org)
 
-**Uma versão do histórico do seu banco de dados.**
+**Versão do histórico do seu banco de dados.**
 
 O RevertDB é uma biblioteca TypeScript que adiciona histórico com Git e undo a bancos de
 dados relacionais. Ele captura todo `INSERT`, `UPDATE` e `DELETE` — mesmo após o `COMMIT` —
@@ -15,16 +13,6 @@ para que um revert nunca sobrescreva silenciosamente o trabalho de outra pessoa.
 - **MySQL 8.4+ / InnoDB** — captura via triggers, transacional por design.
 - **Undo compensatório** — insert ↔ delete, update ↔ restore, com previews.
 - **Detecção de conflitos** — comparação otimista de estado antes de cada revert.
-
-## Status
-
-| Fase | Escopo                                             | Status       |
-| ---- | -------------------------------------------------- | ------------ |
-| 1    | Fundação (config, driver, contratos)               | ✅ concluído |
-| 2    | Change tracking (triggers, consultas de histórico) | ✅ concluído |
-| 3    | Motor de undo (ops compensatórias, preview)        | ✅ concluído |
-| 4    | ChangeSets (revert em grupo, ordenação de FK)      | ✅ concluído |
-| 5    | DX (docs, examples, CI)                            | ✅ concluído |
 
 ## Instalação
 
@@ -63,7 +51,7 @@ Dois detalhes do servidor (ambos aparecem em setups reais):
 ## Início rápido
 
 As configurações de conexão vêm do ambiente — copie o template e edite uma vez
-(`.env` está no gitignore):
+(`.env`):
 
 ```bash
 cp .env.example .env
@@ -151,10 +139,7 @@ await revert.disconnect();
 
 Documentação:
 
-- [docs/api.md](docs/api.md) — referência completa da API (config, métodos, tipos, exceções)
-- [docs/architecture.md](docs/architecture.md) — roadmap e decisões de design (ADRs)
-- [docs/tracking.md](docs/tracking.md) — como a captura funciona (triggers, encodings, limites)
-- [CHANGELOG.md](CHANGELOG.md) — notas de release
+- [Documentação](https://docs.ambarks.com/) — referência completa da API (config, métodos, tipos, exceções)
 
 Demos executáveis (precisam do banco de testes rodando):
 
@@ -162,6 +147,29 @@ Demos executáveis (precisam do banco de testes rodando):
 npm run example:basic     # track → history → preview → undo → change sets
 npm run example:conflict  # conflito STATE_DIVERGED + strategy: 'force'
 ```
+
+## Interface web
+
+O pacote inclui uma interface local para navegar o histórico e restaurar mudanças com
+poucos cliques:
+
+```bash
+npx revertdb-ui
+```
+
+Ela sobe um servidor em `http://127.0.0.1:3000` usando as variáveis `DB_*` do `.env`
+da pasta atual, e oferece:
+
+- lista de mudanças filtrável por tabela, registro (PK), período, usuário e status;
+- diff **antes/depois** coluna a coluna de cada mudança;
+- botão **Desfazer** com confirmação; em conflito, **Forçar restauração** só aparece
+  quando isso pode resolver de fato (`ROW_MISSING`, `ROW_EXISTS`, `STATE_DIVERGED`).
+
+Como é uma ferramenta local e sem autenticação, o servidor escuta apenas em
+`127.0.0.1`. Use `REVERTDB_UI_PORT` para mudar a porta.
+
+Para desenvolver a interface: `npm run ui:dev` (Vite em `http://localhost:5173`, com
+proxy da API para `127.0.0.1:3000`).
 
 ## Desenvolvimento
 
