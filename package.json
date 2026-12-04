@@ -62,12 +62,12 @@
     "undo": "npm run build && node scripts/undo.mjs"
   },
   "dependencies": {
-    "mysql2": "^3.26.1"
+    "mysql2": "^3.26.1",
+    "dotenv": "^18.0.10"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.11",
-    "dotenv": "^18.0.10",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
     "prettier": "^3.10.2",
