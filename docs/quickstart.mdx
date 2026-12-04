@@ -1,0 +1,86 @@
+﻿---
+title: "Quickstart"
+description: "Capture your first database change and undo it in minutes."
+---
+
+# Quickstart
+
+This guide takes you from zero to a captured `UPDATE` and its undo, using a real MySQL database.
+
+## Prerequisites
+
+- Node.js 20 or newer.
+- A running MySQL 8.4+ server (InnoDB).
+- The connecting MySQL user has the privileges described in [Installation](/docs/installation) and [Configuration](/docs/configuration).
+
+## 1. Install
+
+```bash
+npm install revertdb
+```
+
+## 2. Configure the connection
+
+Create an environment file (`.env`) or set environment variables directly.
+
+```bash
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=
+DB_NAME=application
+```
+
+## 3. Initialize and start tracking
+
+```ts
+import { RevertDB } from 'revertdb';
+
+const revert = new RevertDB({
+  driver: 'mysql',
+  connection: {
+    host: process.env.DB_HOST ?? 'localhost',
+    port: Number(process.env.DB_PORT ?? 3306),
+    user: process.env.DB_USER ?? 'root',
+    password: process.env.DB_PASSWORD ?? '',
+    database: process.env.DB_NAME ?? 'application',
+  },
+});
+
+await revert.connect();
+
+// Install capture triggers for the tables you care about.
+await revert.track({ tables: ['users', 'orders'] });
+```
+
+## 4. Make a change
+
+```ts
+await revert.getDriver().execute(
+  'UPDATE users SET email = ? WHERE id = ?',
+  ['new@example.com', 1],
+);
+```
+
+## 5. Inspect the captured change
+
+```ts
+const [change] = await revert.history({ table: 'users', recordId: 1 });
+// change.operation === 'UPDATE'
+// change.previousState / change.newState hold the full row images.
+```
+
+## 6. Undo
+
+```ts
+const preview = await revert.preview(change.id);
+if (preview.canUndo) {
+  const result = await revert.undo(change.id);
+}
+```
+
+## 7. Verify
+
+Check the row in MySQL; the undo restored the previous state and marked the change as reverted.
+
+**Next:** [Installation](/docs/installation) - requirements and privileges.

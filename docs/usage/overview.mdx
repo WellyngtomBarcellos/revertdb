@@ -1,0 +1,42 @@
+﻿---
+title: "Usage"
+description: "Initialize, configure, and operate RevertDB."
+---
+
+# Usage
+
+## Initialization
+
+```ts
+import { RevertDB } from 'revertdb';
+
+const revert = new RevertDB({
+  driver: 'mysql',
+  connection: {
+    host: '127.0.0.1',
+    port: 3306,
+    user: 'app',
+    password: 'secret',
+    database: 'application',
+    connectionLimit: 10,
+    connectTimeoutMs: 10000,
+    allowPublicKeyRetrieval: true,
+  },
+});
+```
+
+- `driver` must be `'mysql'`.
+- Connection options are validated; defaults are applied for optional fields.
+
+## Lifecycle
+
+```ts
+await revert.connect();
+await revert.track({ tables: ['users'] });
+// ... application DML ...
+await revert.disconnect();
+```
+
+`connect()` pings the server; `disconnect()` closes the pool safely.
+
+**Next:** [Capture](/docs/usage/capture).

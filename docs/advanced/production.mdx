@@ -1,0 +1,29 @@
+﻿---
+title: "Production"
+description: "Production deployment, isolation, and operational guidance for RevertDB."
+---
+
+# Production
+
+## History database isolation
+
+RevertDB writes history into a dedicated schema (`revertdb`) on the same MySQL server. For production hardening, place the history database on a separate MySQL instance or schema with stricter access controls than the primary.
+
+## Required privileges
+
+- Global `CREATE`.
+- `revertdb.*` `SELECT, INSERT, UPDATE, DELETE`.
+- Tracked schema `SELECT, INSERT, UPDATE, DELETE, TRIGGER, CREATE, DROP`.
+
+## Undoing in production
+
+- Undo is transactional with the compensating write.
+- Conflicting undos are rejected; use `strategy: 'force'` only deliberately.
+- Reversing an operation is not a point-in-time database restore; it reverses the captured change.
+
+## Operational notes
+
+- Monitor `revertdb.changes` growth and retention.
+- Ensure the MySQL user can write to the history schema.
+
+**Next:** [Troubleshooting](/docs/troubleshooting).

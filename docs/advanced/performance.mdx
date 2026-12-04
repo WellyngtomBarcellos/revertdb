@@ -1,0 +1,16 @@
+﻿---
+title: "Performance"
+description: "Performance considerations for RevertDB in high-volume databases."
+---
+
+# Performance
+
+## Considerations
+
+- Capture triggers add per-row overhead; high-write tables increase overhead.
+- History grows over time; retention policies should be planned.
+- Connection pool size (`connectionLimit`, default 10) may need tuning.
+
+## Next
+
+[Security](/docs/security).

@@ -1,0 +1,17 @@
+﻿---
+title: "Undo Delete Example"
+description: "Undo an accidental DELETE."
+---
+
+# Undo Delete Example
+
+```ts
+const preview = await revert.preview(changeId);
+if (preview.canUndo) {
+  const result = await revert.undo(changeId);
+}
+```
+
+For a `DELETE`, the compensating action is an `INSERT` that restores the row captured in `previous_state`.
+
+**Next:** [History Example](/docs/examples/history).

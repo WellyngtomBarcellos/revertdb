@@ -1,0 +1,53 @@
+﻿---
+title: "Capture"
+description: "How INSERT, UPDATE, and DELETE changes are captured and reversed."
+---
+
+# Capture
+
+RevertDB captures changes by installing MySQL `AFTER INSERT/UPDATE/DELETE` triggers on the tables you choose.
+
+## Tracking a table
+
+```ts
+await revert.track({ tables: ['users', 'orders'] });
+```
+
+- `tables` accepts bare names or `schema.table`.
+- `schema` defaults to the connection database.
+
+## INSERT
+
+When a row is inserted:
+
+- The change is recorded with `operation: 'INSERT'`.
+- `new_state` holds the inserted row.
+- `previous_state` is `null`.
+
+Undo performs a compensating `DELETE`.
+
+## UPDATE
+
+When a row is updated:
+
+- The change is recorded with `operation: 'UPDATE'`.
+- `previous_state` holds the row before the update.
+- `new_state` holds the row after the update.
+- The compensating action is an `UPDATE` that restores `previous_state`.
+
+## DELETE
+
+When a row is deleted:
+
+- The change is recorded with `operation: 'DELETE'`.
+- `previous_state` holds the deleted row.
+- `new_state` is `null`.
+- The compensating action is an `INSERT` that restores the row.
+
+## No-op writes
+
+The capture triggers compare old and new row images and only persist a change when at least one column actually changed. Writes that do not modify data are not recorded.
+
+## Next
+
+[Undo](/docs/usage/undo).

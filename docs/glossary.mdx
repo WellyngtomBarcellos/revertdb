@@ -1,0 +1,17 @@
+﻿---
+title: "Glossary"
+description: "Glossary of RevertDB terminology."
+---
+
+# Glossary
+
+- **Undo**: reverse a captured change.
+- **Redo**: not implemented in the current release.
+- **Event / Change**: one captured INSERT, UPDATE, or DELETE.
+- **History**: captured changes stored in `revertdb.changes`.
+- **Change tracking**: installing capture triggers.
+- **Primary database**: application schema.
+- **History database**: `revertdb` schema.
+- **Reverse operation**: compensating action.
+- **Transaction**: atomic unit.
+- **Referential integrity**: FK handling during undo.

@@ -1,0 +1,37 @@
+﻿---
+title: "Errors"
+description: "Error handling in RevertDB."
+---
+
+# Errors
+
+All errors extend `RevertDBError`.
+
+| Class | Code |
+| --- | --- |
+| `RevertDBError` | base |
+| `ConfigurationError` | `E_CONFIG` |
+| `ValidationError` | `E_VALIDATION` |
+| `ConnectionError` | `E_CONNECTION` |
+| `QueryError` | `E_QUERY` |
+| `TrackingError` | `E_TRACKING` |
+| `TableNotFoundError` | `E_TABLE_NOT_FOUND` |
+| `ConflictError` | `E_CONFLICT` |
+| `UndoNotFoundError` | `E_UNDO_NOT_FOUND` |
+
+```ts
+import { RevertDB, ConflictError, UndoNotFoundError } from 'revertdb';
+
+try {
+  await revert.undo(changeId);
+} catch (error) {
+  if (error instanceof ConflictError) {
+    // error.conflict.reason, e.g. 'STATE_DIVERGED'
+  }
+  if (error instanceof UndoNotFoundError) {
+    // change not found / no active change
+  }
+}
+```
+
+**Next:** [CLI](/docs/cli).

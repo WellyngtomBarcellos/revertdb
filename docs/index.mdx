@@ -1,0 +1,53 @@
+﻿---
+title: "RevertDB"
+description: "Git-like history and undo for your MySQL database."
+---
+
+# RevertDB
+
+**RevertDB** is a TypeScript library that adds Git-like history and undo to relational databases. It captures every `INSERT`, `UPDATE`, and `DELETE` your application performs and lets you reverse individual operations — or whole groups of operations — safely and predictably.
+
+If you have ever wished you could press `Ctrl+Z` for your database, this is that.
+
+## The problem it solves
+
+Production databases are the source of truth, and accidents happen:
+
+- A migration or batch job updates thousands of rows and you need to roll back.
+- An API endpoint deletes a user record and you need to know exactly what was removed.
+- A data fix goes wrong and you need to restore the previous state of a row.
+
+Traditional approaches range from manual SQL scripts (error-prone, not auditable) to full event sourcing (heavy, operational overhead). RevertDB sits in between: it is a lightweight, MySQL-native change history and undo engine.
+
+## What RevertDB does
+
+1. **Watches** your database for data changes via MySQL triggers.
+2. **Persists** every captured change into a dedicated history schema (`revertdb`).
+3. **Compiles** the inverse operation (undo) for each change, with optimistic conflict detection.
+4. **Executes** the undo atomically with the compensating change, so undo is as transactional as the original write.
+
+## Core capabilities
+
+- **Change capture**: `INSERT`, `UPDATE`, and `DELETE` tracking via MySQL triggers (`AFTER INSERT/UPDATE/DELETE`).
+- **History**: query captured changes by table, record, time window, user, change set, or filters; newest-first ordering.
+- **Undo**: reverse a single change or the latest active change, with conflict detection and an explicit force strategy.
+- **Change sets**: group multiple operations into one revertible unit.
+- **MySQL 8.4+ / InnoDB** only.
+- **Node.js 20+** with TypeScript.
+
+## Supported versions
+
+| Layer | Supported |
+| --- | --- |
+| Database | MySQL 8.4+ (InnoDB) |
+| MySQL authentication | `caching_sha2_password` (handled via `allowPublicKeyRetrieval`) |
+| Runtime | Node.js 20+ |
+| Language | TypeScript 5+ |
+
+## Maturity
+
+RevertDB is under active early development (Phase 1-5 of the internal roadmap). The core history and undo engine is implemented and covered by an integration test suite that runs against a real MySQL 8.4 instance.
+
+---
+
+**Next:** [Quickstart](/docs/quickstart) - capture your first change in under five minutes.

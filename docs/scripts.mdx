@@ -1,0 +1,44 @@
+﻿---
+title: "Scripts"
+description: "npm scripts provided by RevertDB."
+---
+
+# Scripts
+
+The following npm scripts are available in the repository.
+
+| Script | Description |
+| --- | --- |
+| `npm run build` | Build the package with `tsup`. |
+| `npm run typecheck` | TypeScript type check. |
+| `npm run lint` | ESLint. |
+| `npm run format` | Prettier write. |
+| `npm run format:check` | Prettier check. |
+| `npm run test` | Run the test suite. |
+| `npm run test:watch` | Watch mode. |
+| `npm run test:db:up` | Start the MySQL test container. |
+| `npm run test:db:down` | Stop the MySQL test container. |
+| `npm run verify` | Aggregate gate: typecheck + lint + format:check + test + build. |
+| `npm run prepublishOnly` | Runs the full verify gate before publish. |
+| `npm run example:basic` | Run the basic example. |
+| `npm run example:conflict` | Run the conflict example. |
+| `npm run track` | Run the tracking CLI. |
+| `npm run undo` | Run the undo CLI. |
+
+## Verify
+
+`npm run verify` is the canonical local gate and is also used as `prepublishOnly`.
+
+```bash
+npm run verify
+```
+
+## Development
+
+```bash
+npm install
+npm run test:db:up
+npm test
+npm run test:db:down
+npm run build
+```

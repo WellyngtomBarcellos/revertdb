@@ -1,0 +1,81 @@
+﻿---
+title: "CLI"
+description: "Command line interface for RevertDB: track, undo, and revert."
+---
+
+# CLI
+
+RevertDB ships a small command line interface built on top of the library, intended for quick inspection and undo from the terminal.
+
+## Commands
+
+### `npm run track`
+
+Inspect or change capture.
+
+```bash
+npm run track
+npm run track -- users posts
+npm run track -- --untrack users posts
+```
+
+- No arguments: inventory tables (rows, primary key, tracked status).
+- Tables: enable capture.
+- `--untrack <tables>`: remove capture (history preserved).
+
+### `npm run undo`
+
+Preview and revert changes.
+
+```bash
+npm run undo -- <change-id>
+npm run undo -- --last
+npm run undo -- --dry-run <id>
+npm run undo -- --force <id>
+```
+
+### `revert` aliases
+
+The `revert` command maps to the undo CLI:
+
+```bash
+revert --last
+revert --id <change-id>
+revert --preview [<change-id>]
+```
+
+`revert --preview` without an id previews the most recent active change.
+
+## Direct execution via bin
+
+The undo CLI is also exposed as a package binary:
+
+```bash
+npx revert --last
+npx revert --id <change-id>
+npx revert --preview
+```
+
+## Exit codes
+
+- `0`: success (including preview-only dry runs).
+- `1`: error (connection failure, unknown change, conflict without force, missing id).
+
+## Examples
+
+```bash
+# Inventory
+npm run track
+
+# Enable capture on specific tables
+npm run track -- users posts
+
+# Undo the latest change
+npm run undo -- --last
+
+# Preview a specific change before undoing
+npm run undo -- --dry-run <change-id>
+
+# Revert via alias
+revert --last
+```

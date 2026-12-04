@@ -1,0 +1,67 @@
+﻿---
+title: "Installation"
+description: "Requirements, installation, and database setup for RevertDB."
+---
+
+# Installation
+
+## Requirements
+
+| Requirement | Version |
+| --- | --- |
+| Database engine | MySQL 8.4+ |
+| Database storage engine | InnoDB |
+| Node.js | 20 or newer |
+| TypeScript | 5 or newer (optional; JavaScript is supported) |
+| MySQL authentication | `caching_sha2_password` or `mysql_native_password` |
+
+## Install the package
+
+```bash
+npm install revertdb
+```
+
+## Required MySQL privileges
+
+RevertDB keeps its history in a dedicated schema and installs capture triggers, so the connecting user needs:
+
+| Scope | Privileges |
+| --- | --- |
+| Global (`*.*`) | `CREATE` |
+| History schema (`revertdb.*`) | `SELECT`, `INSERT`, `UPDATE`, `DELETE` |
+| Tracked schema | `SELECT`, `INSERT`, `UPDATE`, `DELETE`, `TRIGGER`, `CREATE`, `DROP` |
+
+```sql
+GRANT CREATE ON *.* TO 'app'@'%';
+GRANT SELECT, INSERT, UPDATE, DELETE ON revertdb.* TO 'app'@'%';
+GRANT SELECT, INSERT, UPDATE, DELETE, TRIGGER, CREATE, DROP ON <tracked_schema>.* TO 'app'@'%';
+```
+
+!!! warning
+  Granting `TRIGGER` and `CREATE`/`DROP` on the tracked schema is required for `track()` and `untrack()`. Do not grant these globally unless your deployment model truly requires it.
+
+### MySQL server settings
+
+- Binary logging must trust function creators when triggers are created without `SUPER`:
+
+```sql
+SET PERSIST log_bin_trust_function_creators = 1;
+```
+
+- If using `caching_sha2_password` over plain TCP, the driver enables `allowPublicKeyRetrieval` by default.
+
+## Environment variables
+
+| Variable | Required | Default | Description |
+| --- | --- | --- | --- |
+| `DB_HOST` | no | `localhost` | MySQL host. |
+| `DB_PORT` | no | `3306` | MySQL port. |
+| `DB_USER` | no | `root` | MySQL user. |
+| `DB_PASSWORD` | no | *(empty)* | MySQL password. |
+| `DB_NAME` | no | `application` | Database name used for tracking and history. |
+
+When the library is used through the CLI scripts or tests, these variables are read from `.env` (via `dotenv`).
+
+## Next
+
+[How It Works](/docs/how-it-works) - architecture and lifecycle.

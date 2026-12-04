@@ -1,0 +1,55 @@
+﻿---
+title: "API Reference"
+description: "Complete API reference for RevertDB."
+---
+
+# API Reference
+
+## RevertDB
+
+```ts
+new RevertDB({ driver, connection })
+await revert.connect()
+await revert.disconnect()
+revert.isConnected()
+await revert.track({ tables, schema })
+await revert.untrack(tables, schema?)
+await revert.listTracked()
+await revert.isTracking(table, schema?)
+await revert.history(query?)
+await revert.getChange(id)
+await revert.getDriver()
+await revert.getHistoryRepository()
+await revert.preview(id)
+await revert.undo(id, options?)
+await revert.undoLast(options?)
+await revert.saveChangeSet(changeSet)
+await revert.findChangeSet(id)
+await revert.runChangeSet(label, fn)
+await revert.undoChangeSet(id, options?)
+```
+
+## Types
+
+- `RevertDBConfig`: `{ driver: 'mysql'; connection: MySQLConnectionOptions }`
+- `MySQLConnectionOptions`: `{ host, port?, user, password?, database, connectionLimit?, connectTimeoutMs?, allowPublicKeyRetrieval? }`
+- `TrackOptions`: `{ tables: readonly string[]; schema?: string }`
+- `HistoryQuery`: `{ id?, table?, recordId?, from?, to?, userId?, changesetId?, activeOnly?, limit?, offset? }`
+- `UndoOptions`: `{ strategy?: 'abort' | 'force' }`
+- `UndoPreview`: `{ change, compensatingAction, canUndo, conflict, currentState, stateAfterUndo }`
+- `Change`: `{ id, changesetId, schema, table, primaryKey, operation, previousState, newState, timestamp, userId, connectionId, revertedAt }`
+- `ChangeSet`: `{ id, label, createdAt, changeIds }`
+
+## Exceptions
+
+- `RevertDBError` (base)
+- `ConfigurationError` (`E_CONFIG`)
+- `ValidationError` (`E_VALIDATION`)
+- `ConnectionError` (`E_CONNECTION`)
+- `QueryError` (`E_QUERY`)
+- `TrackingError` (`E_TRACKING`)
+- `TableNotFoundError` (`E_TABLE_NOT_FOUND`)
+- `ConflictError` (`E_CONFLICT`)
+- `UndoNotFoundError` (`E_UNDO_NOT_FOUND`)
+
+**Next:** [Troubleshooting](/docs/troubleshooting).

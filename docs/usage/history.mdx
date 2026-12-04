@@ -1,0 +1,48 @@
+﻿---
+title: "History"
+description: "Query the captured change history."
+---
+
+# History
+
+## Query history
+
+```ts
+const changes = await revert.history({
+  table: 'users',
+  recordId: 10,
+  activeOnly: true,
+  limit: 50,
+});
+```
+
+Filters supported by `HistoryQuery`:
+
+- `id`
+- `table` (bare or `schema.table`)
+- `recordId` (full primary key object; primitives resolved via registry)
+- `from` / `to` (time window, inclusive)
+- `userId`
+- `changesetId`
+- `activeOnly`
+- `limit` / `offset`
+
+Results are ordered newest-first by default.
+
+## Get a single change
+
+```ts
+const change = await revert.getChange(changeId);
+```
+
+Returns `null` when the change does not exist.
+
+## Change sets
+
+```ts
+const changeSet = await revert.findChangeSet(changeSetId);
+```
+
+## Next
+
+[Errors](/docs/usage/errors).

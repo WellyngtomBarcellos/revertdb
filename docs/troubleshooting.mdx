@@ -1,0 +1,34 @@
+﻿---
+title: "Troubleshooting"
+description: "Diagnose common RevertDB issues."
+---
+
+# Troubleshooting
+
+## Connection failures
+
+- Symptom: `ConnectionError` on `connect()`.
+- Causes: wrong host/port/user/password, MySQL down, firewall.
+- Fix: verify with a MySQL client; check `DB_*`.
+
+## Insufficient privileges
+
+- Symptom: `QueryError` errno 1044/1064 on `track()`.
+- Fix: apply required grants; `log_bin_trust_function_creators = 1`.
+
+## Unsupported MySQL version
+
+- MySQL < 8.4 or non-Innodb storage engine → unsupported.
+
+## Undo conflicts
+
+- `STATE_DIVERGED`: row changed after capture; use `--dry-run` to inspect; `strategy: 'force'` to override.
+- `ALREADY_REVERTED`: undo called twice; nothing to do.
+
+## CLI errors
+
+- Missing change id, unknown flag, connection failure, no active change.
+
+## Next
+
+[API Reference](/docs/api-reference).

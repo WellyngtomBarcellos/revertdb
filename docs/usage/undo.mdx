@@ -1,0 +1,66 @@
+﻿---
+title: "Undo"
+description: "Reverse a single change or the latest change with conflict detection."
+---
+
+# Undo
+
+## Preview
+
+```ts
+const preview = await revert.preview(changeId);
+// {
+//   change: Change;
+//   compensatingAction: 'INSERT' | 'UPDATE' | 'DELETE';
+//   canUndo: boolean;
+//   conflict: UndoConflict | null;
+//   currentState: RowImage | null;
+//   stateAfterUndo: RowImage | null;
+// }
+```
+
+`preview` is read-only and does not mutate anything.
+
+## Undo a specific change
+
+```ts
+const result = await revert.undo(changeId);
+```
+
+- Applies the compensating action atomically.
+- Marks the change as reverted.
+- Returns an `UndoPreview`.
+
+Throws:
+
+- `UndoNotFoundError` when the change id does not exist.
+- `ConflictError` when the undo is unsafe.
+
+## Undo the latest change
+
+```ts
+const result = await revert.undoLast();
+```
+
+Undoes the most recent active change.
+
+## Conflict handling
+
+Reasons include `ALREADY_REVERTED`, `TABLE_MISSING`, `UNTRACKED_TABLE`, `ROW_MISSING`, `ROW_EXISTS`, and `STATE_DIVERGED`.
+
+- Nothing is mutated when a conflict is detected.
+- Use `{ strategy: 'force' }` to opt in to forcing the compensating action.
+
+## Change sets
+
+```ts
+const changeSet = await revert.runChangeSet('checkout', async (tx) => {
+  await tx.execute('UPDATE users SET balance = balance - ? WHERE id = ?', [10, 10]);
+});
+
+await revert.undoChangeSet(changeSet.id);
+```
+
+## Next
+
+[History](/docs/usage/history).
