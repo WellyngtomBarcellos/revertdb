@@ -5,7 +5,7 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.1.1] - 2026-12-04
+## [0.2.0] - 2026-12-04
 
 ### Adicionado
 
@@ -14,6 +14,11 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   opção `force` exibida apenas quando ela é efetiva. Servidor em `127.0.0.1` que
   serve `ui/dist` e expõe a API JSON (`/api/health`, `/api/tables`, `/api/changes`,
   `/api/changes/:id`, `POST /api/changes/:id/undo`).
+
+## [0.1.1] - 2026-12-04
+
+### Adicionado
+
 - `.env.example` incluído no pacote publicado (template das variáveis `DB_*`
   e `REVERTDB_TEST_*`), para quem instalar saber quais variáveis configurar.
 
@@ -108,5 +113,6 @@ Primeiro release: histórico com Git e undo para MySQL 8.4+ / InnoDB.
 - Variáveis de sessão não cruzam conexões em pool (tratado por `runChangeSet`;
   ver docs/tracking.md).
 
+[0.2.0]: https://github.com/WellyngtomBarcellos/revertdb/releases/tag/v0.2.0
 [0.1.1]: https://github.com/WellyngtomBarcellos/revertdb/releases/tag/v0.1.1
 [0.1.0]: https://github.com/WellyngtomBarcellos/revertdb/releases/tag/v0.1.0
