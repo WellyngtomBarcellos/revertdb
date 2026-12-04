@@ -1,4 +1,5 @@
-﻿/**
+﻿#!/usr/bin/env node
+/**
  * RevertDB — undo CLI for changes captured in `revertdb.changes`.
  *
  * Reads DB_* from `.env` (see `.env.example`).
