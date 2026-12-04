@@ -55,7 +55,8 @@
     "prepublishOnly": "npm run verify",
     "example:basic": "npm run build && node examples/basic.mjs",
     "example:conflict": "npm run build && node examples/conflict.mjs",
-    "track": "npm run build && node scripts/track.mjs"
+    "track": "npm run build && node scripts/track.mjs",
+    "undo": "npm run build && node scripts/undo.mjs"
   },
   "dependencies": {
     "mysql2": "^3.26.1"

@@ -181,6 +181,8 @@ Enable/change capture on your application tables straight from the terminal
 npm run track                     # inventory: tables, PKs, tracked status
 npm run track -- users posts      # install capture triggers
 npm run track -- --untrack posts  # remove capture (history is preserved)
+npm run undo -- <change-id>       # revert one change (preview first: --dry-run)
+npm run undo -- --last            # revert the most recent active change
 ```
 
 Integration tests are skipped automatically when the test database is unreachable,

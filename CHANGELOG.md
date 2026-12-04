@@ -73,6 +73,8 @@ First release: Git-like history and undo for MySQL 8.4+ / InnoDB.
 - Runnable `examples/` against the Docker test database.
 - `npm run track` CLI — inventory application tables (rows, PK, tracked
   status) and enable/remove capture from the terminal (`DB_*` from `.env`).
+- `npm run undo` CLI — preview and revert a change by id (or `--last`,
+  `--dry-run`, `--force`) from the terminal.
 - Required-privileges documentation (global `CREATE`, `revertdb.*` DML,
   `TRIGGER`, `log_bin_trust_function_creators`) in README and API reference.
 
