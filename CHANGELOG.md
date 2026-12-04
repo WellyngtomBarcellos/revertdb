@@ -1,91 +1,107 @@
-﻿# Changelog
+# Changelog
 
-All notable changes to this project will be documented in this file.
+Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+O formato é baseado em [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+e este projeto adere ao [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.1.1] - 2026-12-04
+
+### Adicionado
+
+- `.env.example` incluído no pacote publicado (template das variáveis `DB_*`
+  e `REVERTDB_TEST_*`), para quem instalar saber quais variáveis configurar.
+
+### Corrigido
+
+- `dotenv` movido de `devDependencies` para `dependencies` — sem isso o binário
+  `revert` publicado falhava com `ERR_MODULE_NOT_FOUND`.
+- Encoding corrigido em `README.md`, `CHANGELOG.md` e `.env.example` (mojibake
+  UTF-8 lido como CP1252).
 
 ## [0.1.0] - 2026-12-03
 
-First release: Git-like history and undo for MySQL 8.4+ / InnoDB.
+Primeiro release: histórico com Git e undo para MySQL 8.4+ / InnoDB.
 
-### Added
+### Adicionado
 
-#### Phase 1 â€” Foundation
+#### Fase 1 — Fundação
 
-- `RevertDB` entry point with validated `RevertDBConfig` (`driver: 'mysql'`).
-- `MySQLDriver` â€” pooled connections, transaction support, `execute()`
-  (prepared statements) and `query()` protocols, `ping`-verified `connect()`.
-- `allowPublicKeyRetrieval` connection option (default `true`) so MySQL 8's
-  `caching_sha2_password` works over plain TCP out of the box (cold auth
-  cache / after server restarts); set `false` to require TLS.
-- Typed exception hierarchy extending `RevertDBError` with stable `code`s
+- Ponto de entrada `RevertDB` com `RevertDBConfig` validado (`driver: 'mysql'`).
+- `MySQLDriver` — conexões em pool, suporte a transação, `execute()`
+  (prepared statements) e protocolos `query()`, `connect()` verificado por `ping`.
+- Opção de conexão `allowPublicKeyRetrieval` (padrão `true`) para o
+  `caching_sha2_password` do MySQL 8 funcionar via TCP puro desde já (cache de
+  autenticação frio / após restart do servidor); defina `false` para exigir TLS.
+- Hierarquia de exceções tipada estendendo `RevertDBError` com `code`s estáveis
   (`E_CONFIG`, `E_VALIDATION`, `E_CONNECTION`, `E_QUERY`, `E_TRACKING`,
   `E_TABLE_NOT_FOUND`, `E_CONFLICT`, `E_UNDO_NOT_FOUND`).
-- Identifier validation (`^[A-Za-z_$][A-Za-z0-9_$]*$`, â‰¤ 64 chars) for all
-  interpolated SQL identifiers; `revertdb` schema reserved.
+- Validação de identificadores (`^[A-Za-z_$][A-Za-z0-9_$]*$`, ≤ 64 chars) para
+  todos os identificadores interpolados no SQL; schema `revertdb` reservado.
 
-#### Phase 2 â€” Change tracking
+#### Fase 2 — Change tracking
 
-- `track()` / `untrack()` / `listTracked()` / `isTracking()` â€” per-table
-  `INSERT`/`UPDATE`/`DELETE` triggers writing to `revertdb.changes` **in the
-  same transaction** as the DML (a `ROLLBACK` discards history too).
-- `history()` â€” newest-first queries filtered by table, primary key, period,
-  user, change set, `activeOnly`, `limit`/`offset`; `getChange()` by id.
-- Full column state encodings: `DECIMAL` (precision-safe), `BLOB` â†’ base64,
-  `BIT`, `JSON`, generated columns, composite primary keys.
-- Session context variables `@revertdb_user` and `@revertdb_changeset_id`
-  (same-connection only; see docs/tracking.md).
+- `track()` / `untrack()` / `listTracked()` / `isTracking()` — triggers de
+  `INSERT`/`UPDATE`/`DELETE` por tabela escrevendo em `revertdb.changes` **na
+  mesma transação** do DML (um `ROLLBACK` descarta o histórico também).
+- `history()` — consultas com as mais recentes primeiro, filtradas por tabela,
+  chave primária, período, usuário, change set, `activeOnly`, `limit`/`offset`;
+  `getChange()` por id.
+- Encodings completos de estado de coluna: `DECIMAL` (seguro quanto à precisão),
+  `BLOB` → base64, `BIT`, `JSON`, colunas geradas, chaves primárias compostas.
+- Variáveis de contexto de sessão `@revertdb_user` e `@revertdb_changeset_id`
+  (apenas na mesma conexão; ver docs/tracking.md).
 
-#### Phase 3 â€” Undo engine
+#### Fase 3 — Motor de undo
 
-- `preview()` â€” read-only analysis: compensating action, `canUndo`, conflict,
-  current and projected row states.
-- `undo()` â€” atomic compensating revert (`INSERT â†” DELETE`, `UPDATE` â†’ restore)
-  with optimistic conflict detection: `ALREADY_REVERTED`, `TABLE_MISSING`,
+- `preview()` — análise somente leitura: ação compensatória, `canUndo`, conflito,
+  estado atual e projetado da linha.
+- `undo()` — revert compensatório atômico (`INSERT ↔ DELETE`, `UPDATE` → restaura)
+  com detecção otimista de conflitos: `ALREADY_REVERTED`, `TABLE_MISSING`,
   `UNTRACKED_TABLE`, `ROW_MISSING`, `ROW_EXISTS`, `STATE_DIVERGED`.
-  Nothing is mutated when a conflict is thrown.
-- `undoLast()` â€” revert the most recent active change.
-- `strategy: 'force'` opt-in to bypass divergence checks; deadlock/lock-wait
-  retry; compensations sealed as reverted inside the same transaction.
+  Nada é mutado quando um conflito é lançado.
+- `undoLast()` — reverte a mudança ativa mais recente.
+- `strategy: 'force'` opt-in para contornar as verificações de divergência;
+  retry de deadlock/lock-wait; compensações seladas como revertidas na mesma transação.
 
-#### Phase 4 â€” ChangeSets
+#### Fase 4 — ChangeSets
 
-- `runChangeSet(label, fn)` â€” groups every change captured inside `fn(tx)` into
-  one revertible unit persisted atomically with the DML; session tag cleaned up
-  in `finally`.
-- `undoChangeSet(id)` â€” reverts the whole set in **one transaction**:
-  - FK-aware ordering (Kahn) so each compensation keeps foreign keys valid,
-    including self-references with equal statement-scoped timestamps;
-  - already-reverted changes are skipped (partially applied sets are resumable);
-  - mid-set conflict rolls the entire batch back;
-  - returns one `UndoPreview` per change, newest first.
-- `UndoExecutor.executeBatch()` â€” batched compensations with
-  `mode: 'throw' | 'skip'` and row-level recheck of `reverted_at_us`.
-- `MySQLForeignKeyInspector` â€” FK relations from `information_schema`
-  (composite constraints, row-constructor lookup).
-- `saveChangeSet()` accepts an optional executor for transactional persistence.
+- `runChangeSet(label, fn)` — agrupa toda mudança capturada dentro de `fn(tx)` em
+  uma unidade revertível persistida atomicamente com o DML; tag de sessão limpa
+  no `finally`.
+- `undoChangeSet(id)` — reverte o conjunto inteiro em **uma transação**:
+  - ordenação ciente de FK (Kahn) para cada compensação manter as foreign keys
+    válidas, incluindo autorreferências com timestamps de escopo de statement iguais;
+  - mudanças já revertidas são puladas (conjuntos parcialmente aplicados são retomáveis);
+  - conflito no meio faz rollback do lote inteiro;
+  - retorna um `UndoPreview` por mudança, mais recente primeiro.
+- `UndoExecutor.executeBatch()` — compensações em lote com
+  `mode: 'throw' | 'skip'` e rechecagem de `reverted_at_us` no nível da linha.
+- `MySQLForeignKeyInspector` — relações de FK a partir do `information_schema`
+  (constraints compostas, lookup com row constructor).
+- `saveChangeSet()` aceita um executor opcional para persistência transacional.
 
-#### DX (phase 5, in progress)
+#### DX (fase 5, em andamento)
 
-- GitHub Actions CI (Node 20/22/24, MySQL 8.4 service, full gate).
-- `docs/api.md` â€” complete public API reference.
-- Runnable `examples/` against the Docker test database.
-- `npm run track` CLI â€” inventory application tables (rows, PK, tracked
-  status) and enable/remove capture from the terminal (`DB_*` from `.env`).
-- `npm run undo` CLI â€” preview and revert a change by id (or `--last`,
-- `revert` command aliases for the undo CLI: `revert --last`,
+- CI no GitHub Actions (Node 20/22/24, serviço MySQL 8.4, gate completo).
+- `docs/api.md` — referência completa da API pública.
+- `examples/` executáveis contra o banco de testes do Docker.
+- CLI `npm run track` — inventário das tabelas da aplicação (linhas, PK, status
+  de tracking) e ativação/remoção da captura pelo terminal (`DB_*` do `.env`).
+- CLI `npm run undo` — preview e revert de uma mudança por id (ou `--last`,
+  `--dry-run`, `--force`) pelo terminal.
+- Aliases do comando `revert` para a CLI de undo: `revert --last`,
   `revert --id <change-id>`, `revert --preview [<change-id>]`.
-  `--dry-run`, `--force`) from the terminal.
-- Required-privileges documentation (global `CREATE`, `revertdb.*` DML,
-  `TRIGGER`, `log_bin_trust_function_creators`) in README and API reference.
+- Documentação de privilégios obrigatórios (global `CREATE`, DML em `revertdb.*`,
+  `TRIGGER`, `log_bin_trust_function_creators`) no README e na referência da API.
 
-### Known limitations
+### Limitações conhecidas
 
-- MySQL 8.4 / InnoDB only; capture is opt-in per table.
-- Cascaded foreign key actions do not fire triggers (MySQL behavior) â€” child
-  rows changed by `ON DELETE CASCADE`/`ON UPDATE CASCADE` are not captured.
-- Session variables do not cross pooled connections (handled by
-  `runChangeSet`; see docs/tracking.md).
+- Apenas MySQL 8.4 / InnoDB; a captura é opt-in por tabela.
+- Ações de foreign key em cascata não disparam triggers (comportamento do MySQL) —
+  linhas filhas alteradas por `ON DELETE CASCADE`/`ON UPDATE CASCADE` não são capturadas.
+- Variáveis de sessão não cruzam conexões em pool (tratado por `runChangeSet`;
+  ver docs/tracking.md).
 
+[0.1.1]: https://github.com/WellyngtomBarcellos/revertdb/releases/tag/v0.1.1
 [0.1.0]: https://github.com/WellyngtomBarcellos/revertdb/releases/tag/v0.1.0
