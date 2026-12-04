@@ -1,9 +1,7 @@
-﻿---
+---
 title: 'Installation'
 description: 'Requirements, installation, and database setup for RevertDB.'
 ---
-
-# Installation
 
 ## Requirements
 
@@ -37,8 +35,8 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON revertdb.* TO 'app'@'%';
 GRANT SELECT, INSERT, UPDATE, DELETE, TRIGGER, CREATE, DROP ON <tracked_schema>.* TO 'app'@'%';
 ```
 
-!!! warning
-Granting `TRIGGER` and `CREATE`/`DROP` on the tracked schema is required for `track()` and `untrack()`. Do not grant these globally unless your deployment model truly requires it.
+> **Warning:**
+> Granting `TRIGGER` and `CREATE`/`DROP` on the tracked schema is required for `track()` and `untrack()`. Do not grant these globally unless your deployment model truly requires it.
 
 ### MySQL server settings
 
