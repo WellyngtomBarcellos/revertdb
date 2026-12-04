@@ -1,9 +1,9 @@
 ---
-title: 'History'
-description: 'Query the captured change history.'
+title: 'Histórico'
+description: 'Consulta o histórico de mudanças capturadas.'
 ---
 
-## Query history
+## Consultar histórico
 
 ```ts
 const changes = await revert.history({
@@ -14,26 +14,26 @@ const changes = await revert.history({
 });
 ```
 
-Filters supported by `HistoryQuery`:
+Filtros suportados por `HistoryQuery`:
 
 - `id`
-- `table` (bare or `schema.table`)
-- `recordId` (full primary key object; primitives resolved via registry)
-- `from` / `to` (time window, inclusive)
+- `table` (nome simples ou `schema.table`)
+- `recordId` (objeto de chave primária completa; primitivos resolvidos via registry)
+- `from` / `to` (janela de tempo, inclusivo)
 - `userId`
 - `changesetId`
 - `activeOnly`
 - `limit` / `offset`
 
-Results are ordered newest-first by default.
+Resultados são ordenados com os mais recentes primeiro por padrão.
 
-## Get a single change
+## Obter uma única mudança
 
 ```ts
 const change = await revert.getChange(changeId);
 ```
 
-Returns `null` when the change does not exist.
+Retorna `null` quando a mudança não existe.
 
 ## Change sets
 
@@ -41,6 +41,6 @@ Returns `null` when the change does not exist.
 const changeSet = await revert.findChangeSet(changeSetId);
 ```
 
-## Next
+## Próximo
 
 [Errors](usage/errors).

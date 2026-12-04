@@ -1,11 +1,11 @@
 ---
-title: 'Security'
-description: 'Security and credential guidance for RevertDB.'
+title: 'Segurança'
+description: 'Orientações de segurança e credenciais para o RevertDB.'
 ---
 
-- Use least-privilege MySQL users for the RevertDB runtime.
-- Do not hardcode credentials; use environment variables or a secret manager.
-- The history schema should not be writable by application roles beyond the RevertDB runtime.
-- TLS for the primary connection is recommended for untrusted networks; `allowPublicKeyRetrieval` should be `false` when TLS or a pinned key is used.
+- Use usuários MySQL com least privilege para o runtime do RevertDB.
+- Não hardcode credenciais; use variáveis de ambiente ou secret manager.
+- O schema de histórico não deve ser gravável por roles do aplicativo além do runtime do RevertDB.
+- TLS para a conexão primária é recomendado em redes não confiáveis; `allowPublicKeyRetrieval` deve ser `false` quando TLS ou uma chave fixa é usada.
 
-**Next:** [Glossary](glossary).
+**Próximo:** [Glossário](glossary).

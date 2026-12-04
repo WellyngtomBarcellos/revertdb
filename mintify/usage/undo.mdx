@@ -1,6 +1,6 @@
 ---
 title: 'Undo'
-description: 'Reverse a single change or the latest change with conflict detection.'
+description: 'Reverta uma única mudança ou a última mudança com detecção de conflitos.'
 ---
 
 ## Preview
@@ -17,37 +17,37 @@ const preview = await revert.preview(changeId);
 // }
 ```
 
-`preview` is read-only and does not mutate anything.
+`preview` é somente leitura e não muta nada.
 
-## Undo a specific change
+## Undo em uma mudança específica
 
 ```ts
 const result = await revert.undo(changeId);
 ```
 
-- Applies the compensating action atomically.
-- Marks the change as reverted.
-- Returns an `UndoPreview`.
+- Aplica a ação compensatória atomicamente.
+- Marca a mudança como revertida.
+- Retorna um `UndoPreview`.
 
-Throws:
+Lança:
 
-- `UndoNotFoundError` when the change id does not exist.
-- `ConflictError` when the undo is unsafe.
+- `UndoNotFoundError` quando o change id não existe.
+- `ConflictError` quando o undo é inseguro.
 
-## Undo the latest change
+## Undo da última mudança
 
 ```ts
 const result = await revert.undoLast();
 ```
 
-Undoes the most recent active change.
+Reverte a mudança ativa mais recente.
 
-## Conflict handling
+## Tratamento de conflitos
 
-Reasons include `ALREADY_REVERTED`, `TABLE_MISSING`, `UNTRACKED_TABLE`, `ROW_MISSING`, `ROW_EXISTS`, and `STATE_DIVERGED`.
+Os motivos incluem `ALREADY_REVERTED`, `TABLE_MISSING`, `UNTRACKED_TABLE`, `ROW_MISSING`, `ROW_EXISTS` e `STATE_DIVERGED`.
 
-- Nothing is mutated when a conflict is detected.
-- Use `{ strategy: 'force' }` to opt in to forcing the compensating action.
+- Nada é mutado quando um conflito é detectado.
+- Use `{ strategy: 'force' }` para aceitar forçar a ação compensatória.
 
 ## Change sets
 
@@ -59,6 +59,6 @@ const changeSet = await revert.runChangeSet('checkout', async (tx) => {
 await revert.undoChangeSet(changeSet.id);
 ```
 
-## Next
+## Próximo
 
-[History](usage/history).
+[Histórico](usage/history).

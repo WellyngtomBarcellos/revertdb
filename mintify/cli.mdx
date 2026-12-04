@@ -1,15 +1,15 @@
 ---
 title: 'CLI'
-description: 'Command line interface for RevertDB: track, undo, and revert.'
+description: 'Interface de linha de comando do RevertDB: track, undo e revert.'
 ---
 
-RevertDB ships a small command line interface built on top of the library, intended for quick inspection and undo from the terminal.
+O RevertDB oferece uma pequena interface de linha de comando construída sobre a biblioteca, destinada para inspeção rápida e undo a partir do terminal.
 
-## Commands
+## Comandos
 
 ### `npm run track`
 
-Inspect or change capture.
+Inspecionar ou alterar a captura.
 
 ```bash
 npm run track
@@ -17,13 +17,13 @@ npm run track -- users posts
 npm run track -- --untrack users posts
 ```
 
-- No arguments: inventory tables (rows, primary key, tracked status).
-- Tables: enable capture.
-- `--untrack <tables>`: remove capture (history preserved).
+- Sem argumentos: inventário de tabelas (linhas, chave primária, status de tracking).
+- Tabelas: habilitar captura.
+- `--untrack <tables>`: remover captura (histórico preservado).
 
 ### `npm run undo`
 
-Preview and revert changes.
+Preview e reverter mudanças.
 
 ```bash
 npm run undo -- <change-id>
@@ -32,9 +32,9 @@ npm run undo -- --dry-run <id>
 npm run undo -- --force <id>
 ```
 
-### `revert` aliases
+### Aliases do `revert`
 
-The `revert` command maps to the undo CLI:
+O comando `revert` aponta para a CLI de undo:
 
 ```bash
 revert --last
@@ -42,11 +42,11 @@ revert --id <change-id>
 revert --preview [<change-id>]
 ```
 
-`revert --preview` without an id previews the most recent active change.
+`revert --preview` sem id faz preview da mudança ativa mais recente.
 
-## Direct execution via bin
+## Execução direta via bin
 
-The undo CLI is also exposed as a package binary:
+A CLI de undo também está exposta como binário do pacote:
 
 ```bash
 npx revert --last
@@ -54,12 +54,12 @@ npx revert --id <change-id>
 npx revert --preview
 ```
 
-## Exit codes
+## Códigos de saída
 
-- `0`: success (including preview-only dry runs).
-- `1`: error (connection failure, unknown change, conflict without force, missing id).
+- `0`: sucesso (incluindo dry runs de preview apenas).
+- `1`: erro (falha de conexão, change desconhecido, conflito sem force, id ausente).
 
-## Examples
+## Exemplos
 
 ```bash
 npm run track

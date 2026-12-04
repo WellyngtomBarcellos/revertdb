@@ -1,51 +1,51 @@
 ---
-title: 'Capture'
-description: 'How INSERT, UPDATE, and DELETE changes are captured and reversed.'
+title: 'Captura'
+description: 'Como as mudanças de INSERT, UPDATE e DELETE são capturadas e revertidas.'
 ---
 
-RevertDB captures changes by installing MySQL `AFTER INSERT/UPDATE/DELETE` triggers on the tables you choose.
+O RevertDB captura mudanças instalando **triggers** `AFTER INSERT/UPDATE/DELETE` do MySQL nas tabelas que você escolhe.
 
-## Tracking a table
+## Rastrear uma tabela
 
 ```ts
 await revert.track({ tables: ['users', 'orders'] });
 ```
 
-- `tables` accepts bare names or `schema.table`.
-- `schema` defaults to the connection database.
+- `tables` aceita nomes simples ou `schema.table`.
+- `schema` padrão é o banco da conexão.
 
 ## INSERT
 
-When a row is inserted:
+Quando uma linha é inserida:
 
-- The change is recorded with `operation: 'INSERT'`.
-- `new_state` holds the inserted row.
-- `previous_state` is `null`.
+- A mudança é registrada com `operation: 'INSERT'`.
+- `new_state` guarda a linha inserida.
+- `previous_state` é `null`.
 
-Undo performs a compensating `DELETE`.
+O undo executa um `DELETE` compensatório.
 
 ## UPDATE
 
-When a row is updated:
+Quando uma linha é atualizada:
 
-- The change is recorded with `operation: 'UPDATE'`.
-- `previous_state` holds the row before the update.
-- `new_state` holds the row after the update.
-- The compensating action is an `UPDATE` that restores `previous_state`.
+- A mudança é registrada com `operation: 'UPDATE'`.
+- `previous_state` guarda a linha antes da atualização.
+- `new_state` guarda a linha depois da atualização.
+- A ação compensatória é um `UPDATE` que restaura `previous_state`.
 
 ## DELETE
 
-When a row is deleted:
+Quando uma linha é deletada:
 
-- The change is recorded with `operation: 'DELETE'`.
-- `previous_state` holds the deleted row.
-- `new_state` is `null`.
-- The compensating action is an `INSERT` that restores the row.
+- A mudança é registrada com `operation: 'DELETE'`.
+- `previous_state` guarda a linha deletada.
+- `new_state` é `null`.
+- A ação compensatória é um `INSERT` que restaura a linha.
 
-## No-op writes
+## Escritas sem alteração (no-op)
 
-The capture triggers compare old and new row images and only persist a change when at least one column actually changed. Writes that do not modify data are not recorded.
+Os triggers de captura comparam imagens antiga e nova da linha e só persistem uma mudança quando pelo menos uma coluna realmente mudou. Escritas que não modificam dados não são registradas.
 
-## Next
+## Próximo
 
 [Undo](usage/undo).

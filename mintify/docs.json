@@ -7,10 +7,6 @@
     "light": "#e5e5e5",
     "dark": "#0f1219"
   },
-  "logo": {
-    "light": "/images/brand-DARK.png",
-    "dark": "/images/brand.png"
-  },
   "icons": {
     "library": "lucide"
   },
@@ -28,35 +24,22 @@
   "navigation": {
     "groups": [
       {
-        "group": "Introduction",
+        "group": "Introdução",
         "icon": "book-open",
-        "pages": [
-          "index",
-          "quickstart",
-          "installation",
-          "how-it-works"
-        ]
+        "pages": ["index", "quickstart", "installation", "how-it-works"]
       },
       {
-        "group": "Usage",
+        "group": "Uso",
         "icon": "zap",
-        "pages": [
-          "usage/overview",
-          "usage/capture",
-          "usage/undo",
-          "usage/history",
-          "usage/errors"
-        ]
+        "pages": ["usage/overview", "usage/capture", "usage/undo", "usage/history", "usage/errors"]
       },
       {
         "group": "CLI",
         "icon": "square-terminal",
-        "pages": [
-          "cli"
-        ]
+        "pages": ["cli"]
       },
       {
-        "group": "Internals and Operations",
+        "group": "Internals e Operações",
         "icon": "settings",
         "pages": [
           "scripts",
@@ -68,20 +51,14 @@
         ]
       },
       {
-        "group": "Examples",
+        "group": "Exemplos",
         "icon": "code",
-        "pages": [
-          "examples/basic",
-          "examples/undo-delete",
-          "examples/history"
-        ]
+        "pages": ["examples/basic", "examples/undo-delete", "examples/history"]
       },
       {
-        "group": "API Reference",
+        "group": "Referência da API",
         "icon": "braces",
-        "pages": [
-          "api-reference"
-        ]
+        "pages": ["api-reference"]
       }
     ]
   }

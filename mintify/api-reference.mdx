@@ -1,6 +1,6 @@
 ---
-title: 'API Reference'
-description: 'Complete API reference for RevertDB.'
+title: 'Referência da API'
+description: 'Referência completa da API do RevertDB.'
 ---
 
 ## RevertDB
@@ -27,7 +27,7 @@ await revert.runChangeSet(label, fn)
 await revert.undoChangeSet(id, options?)
 ```
 
-## Types
+## Tipos
 
 - `RevertDBConfig`: `{ driver: 'mysql'; connection: MySQLConnectionOptions }`
 - `MySQLConnectionOptions`: `{ host, port?, user, password?, database, connectionLimit?, connectTimeoutMs?, allowPublicKeyRetrieval? }`
@@ -38,7 +38,7 @@ await revert.undoChangeSet(id, options?)
 - `Change`: `{ id, changesetId, schema, table, primaryKey, operation, previousState, newState, timestamp, userId, connectionId, revertedAt }`
 - `ChangeSet`: `{ id, label, createdAt, changeIds }`
 
-## Exceptions
+## Exceções
 
 - `RevertDBError` (base)
 - `ConfigurationError` (`E_CONFIG`)
@@ -50,4 +50,4 @@ await revert.undoChangeSet(id, options?)
 - `ConflictError` (`E_CONFLICT`)
 - `UndoNotFoundError` (`E_UNDO_NOT_FOUND`)
 
-**Next:** [Troubleshooting](troubleshooting).
+**Próximo:** [Troubleshooting](troubleshooting).

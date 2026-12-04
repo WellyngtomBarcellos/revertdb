@@ -1,11 +1,11 @@
 ---
 title: 'Errors'
-description: 'Error handling in RevertDB.'
+description: 'Tratamento de erros no RevertDB.'
 ---
 
-All errors extend `RevertDBError`.
+Todos os erros estendem `RevertDBError`.
 
-| Class                | Code                |
+| Classe               | Código              |
 | -------------------- | ------------------- |
 | `RevertDBError`      | base                |
 | `ConfigurationError` | `E_CONFIG`          |
@@ -24,7 +24,7 @@ try {
   await revert.undo(changeId);
 } catch (error) {
   if (error instanceof ConflictError) {
-    // error.conflict.reason, e.g. 'STATE_DIVERGED'
+    // error.conflict.reason, ex.: 'STATE_DIVERGED'
   }
   if (error instanceof UndoNotFoundError) {
     // change not found / no active change
@@ -32,4 +32,4 @@ try {
 }
 ```
 
-**Next:** [CLI](cli).
+**Próximo:** [CLI](cli).

@@ -1,32 +1,32 @@
 ---
 title: 'Troubleshooting'
-description: 'Diagnose common RevertDB issues.'
+description: 'Diagnosticar problemas comuns do RevertDB.'
 ---
 
-## Connection failures
+## Falhas de conexão
 
-- Symptom: `ConnectionError` on `connect()`.
-- Causes: wrong host/port/user/password, MySQL down, firewall.
-- Fix: verify with a MySQL client; check `DB_*`.
+- Sintoma: `ConnectionError` no `connect()`.
+- Causas: host/porta/usuário/senha errados, MySQL fora do ar, firewall.
+- Correção: verificar com um cliente MySQL; checar `DB_*`.
 
-## Insufficient privileges
+## Privilégios insuficientes
 
-- Symptom: `QueryError` errno 1044/1064 on `track()`.
-- Fix: apply required grants; `log_bin_trust_function_creators = 1`.
+- Sintoma: `QueryError` errno 1044/1064 no `track()`.
+- Correção: aplicar os grants necessários; `log_bin_trust_function_creators = 1`.
 
-## Unsupported MySQL version
+## Versão MySQL não suportada
 
-- MySQL < 8.4 or non-Innodb storage engine → unsupported.
+- MySQL < 8.4 ou engine de armazenamento não-Innodb não suportados.
 
-## Undo conflicts
+## Conflitos de undo
 
-- `STATE_DIVERGED`: row changed after capture; use `--dry-run` to inspect; `strategy: 'force'` to override.
-- `ALREADY_REVERTED`: undo called twice; nothing to do.
+- `STATE_DIVERGED`: a linha mudou após a captura; use `--dry-run` para inspecionar; `strategy: 'force'` para override.
+- `ALREADY_REVERTED`: undo chamado duas vezes; nada a fazer.
 
-## CLI errors
+## Erros CLI
 
-- Missing change id, unknown flag, connection failure, no active change.
+- Id de mudança ausente, flag desconhecida, falha de conexão, nenhuma mudança ativa.
 
-## Next
+## Próximo
 
-[API Reference](api-reference).
+[Referência da API](api-reference).

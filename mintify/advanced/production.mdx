@@ -1,27 +1,27 @@
 ---
-title: 'Production'
-description: 'Production deployment, isolation, and operational guidance for RevertDB.'
+title: 'Produção'
+description: 'Implantação em produção, isolamento e orientações operacionais para o RevertDB.'
 ---
 
-## History database isolation
+## Isolamento do banco de histórico
 
-RevertDB writes history into a dedicated schema (`revertdb`) on the same MySQL server. For production hardening, place the history database on a separate MySQL instance or schema with stricter access controls than the primary.
+O RevertDB escreve o histórico em um schema dedicado (`revertdb`) no mesmo servidor MySQL. Para hardening em produção, coloque o banco de histórico em uma instância MySQL separada ou em um schema com controles de acesso mais restritos que o primário.
 
-## Required privileges
+## Privilégios necessários
 
 - Global `CREATE`.
 - `revertdb.*` `SELECT, INSERT, UPDATE, DELETE`.
 - Tracked schema `SELECT, INSERT, UPDATE, DELETE, TRIGGER, CREATE, DROP`.
 
-## Undoing in production
+## Undo em produção
 
-- Undo is transactional with the compensating write.
-- Conflicting undos are rejected; use `strategy: 'force'` only deliberately.
-- Reversing an operation is not a point-in-time database restore; it reverses the captured change.
+- O undo é transacional com a escrita compensatória.
+- Undos conflitantes são rejeitados; use `strategy: 'force'` apenas deliberadamente.
+- Reverter uma operação não é um restore ponto-a-ponto do banco; ele reverte a mudança capturada.
 
-## Operational notes
+## Notas operacionais
 
-- Monitor `revertdb.changes` growth and retention.
-- Ensure the MySQL user can write to the history schema.
+- Monitore o crescimento e a retenção de `revertdb.changes`.
+- Garanta que o usuário MySQL possa escrever no schema de histórico.
 
-**Next:** [Troubleshooting](troubleshooting).
+**Próximo:** [Troubleshooting](troubleshooting).

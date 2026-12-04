@@ -1,9 +1,9 @@
 ---
-title: 'Usage'
-description: 'Initialize, configure, and operate RevertDB.'
+title: 'Uso'
+description: 'Inicialize, configure e opere o RevertDB.'
 ---
 
-## Initialization
+## Inicialização
 
 ```ts
 import { RevertDB } from 'revertdb';
@@ -23,10 +23,10 @@ const revert = new RevertDB({
 });
 ```
 
-- `driver` must be `'mysql'`.
-- Connection options are validated; defaults are applied for optional fields.
+- `driver` deve ser `'mysql'`.
+- As opções de conexão são validadas; padrões são aplicados para campos opcionais.
 
-## Lifecycle
+## Ciclo de vida
 
 ```ts
 await revert.connect();
@@ -35,6 +35,6 @@ await revert.track({ tables: ['users'] });
 await revert.disconnect();
 ```
 
-`connect()` pings the server; `disconnect()` closes the pool safely.
+`connect()` faz ping no servidor; `disconnect()` fecha o pool com segurança.
 
-**Next:** [Capture](usage/capture).
+**Próximo:** [Captura](usage/capture).

@@ -1,6 +1,6 @@
 ---
-title: 'Undo Delete Example'
-description: 'Undo an accidental DELETE.'
+title: 'Exemplo Undo Delete'
+description: 'Undo de um DELETE acidental.'
 ---
 
 ```ts
@@ -10,6 +10,6 @@ if (preview.canUndo) {
 }
 ```
 
-For a `DELETE`, the compensating action is an `INSERT` that restores the row captured in `previous_state`.
+Para um `DELETE`, a ação compensatória é um `INSERT` que restaura a linha capturada em `previous_state`.
 
-**Next:** [History Example](examples/history).
+**Próximo:** [Exemplo de Histórico](examples/history).

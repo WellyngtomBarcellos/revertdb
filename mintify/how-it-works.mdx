@@ -1,11 +1,11 @@
 ---
 title: 'How It Works'
-description: 'Architecture, capture lifecycle, and undo internals of RevertDB.'
+description: 'Arquitetura, ciclo de captura e internals do undo do RevertDB.'
 ---
 
-RevertDB is built around a simple mental model: **every data change you make is recorded, and every recorded change can be reversed**.
+O RevertDB é construído em torno de um modelo mental simples: **toda mudança de dados que você faz é registrada, e toda mudança registrada pode ser revertida**.
 
-## Architecture
+## Arquitetura
 
 ```mermaid
 flowchart TD
@@ -15,49 +15,49 @@ flowchart TD
     D -->|compensating SQL| B
 ```
 
-More precisely:
+Mais precisamente:
 
-- The **application** writes to the **primary database** (your application schema).
-- RevertDB installs **MySQL triggers** (`AFTER INSERT`, `AFTER UPDATE`, `AFTER DELETE`) on the tables you choose to track.
-- The trigger writes a row into the **history database** (schema `revertdb`).
-- The **history database** is a separate schema on the same MySQL server, holding `changes`, `changesets`, and `tracked_tables`.
-- The **undo engine** reads the change, computes the inverse operation, applies it, and marks the change as reverted.
+- O **aplicativo** escreve no **banco de dados primário** (seu schema de aplicação).
+- O RevertDB instala **triggers** do MySQL (`AFTER INSERT`, `AFTER UPDATE`, `AFTER DELETE`) nas tabelas que você escolhe monitorar.
+- O trigger escreve uma linha no **banco de dados de histórico** (schema `revertdb`).
+- O **banco de dados de histórico** é um schema separado no mesmo servidor MySQL, mantendo `changes`, `changesets` e `tracked_tables`.
+- O **motor de undo** lê a mudança, calcula a operação inversa, aplica e marca a mudança como revertida.
 
-## Lifecycle of a captured operation
+## Ciclo de vida de uma operação capturada
 
-1. **Connect** — `revert.connect()` opens a pooled connection and pings MySQL.
-2. **Track** — `revert.track({ tables })` installs capture triggers (idempotent).
-3. **Capture** — the application executes DML through `revert.getDriver().execute(...)` or the pool.
-4. **Persist** — the trigger writes the change into `revertdb.changes` in the same transaction as the DML, so a rollback discards history too.
-5. **Query** — `revert.history(...)` reads captured changes.
-6. **Undo** — `revert.undo(id)` computes the compensating action and applies it atomically, marking the change reverted.
+1. **Connect** → `revert.connect()` abre uma conexão pooled e faz ping no MySQL.
+2. **Track** → `revert.track({ tables })` instala os triggers de captura (idempotente).
+3. **Capture** → o aplicativo executa DML via `revert.getDriver().execute(...)` ou o pool.
+4. **Persist** → o trigger escreve a mudança no `revertdb.changes` na mesma transação do DML, então um rollback descarta o histórico também.
+5. **Query** → `revert.history(...)` lê as mudanças capturadas.
+6. **Undo** → `revert.undo(id)` calcula a ação compensatória e aplica atomicamente, marcando a mudança como revertida.
 
-## How INSERT, UPDATE, and DELETE are captured
+## Como INSERT, UPDATE e DELETE são capturados
 
-- `INSERT` → stored with the new row as `new_state`; undo performs a `DELETE` (compensating action `DELETE`).
-- `UPDATE` → stored with `previous_state` and `new_state` (full row images); undo performs an `UPDATE` restoring `previous_state`.
-- `DELETE` → stored with the deleted row as `previous_state` and `new_state = null`; undo performs an `INSERT` restoring the row.
+- `INSERT` → armazenado com a nova linha como `new_state`; o undo executa um `DELETE` (ação compensatória `DELETE`).
+- `UPDATE` → armazenado com `previous_state` e `new_state` (imagens completas da linha); o undo executa um `UPDATE` restaurando `previous_state`.
+- `DELETE` → armazenado com a linha deletada como `previous_state` e `new_state = null`; o undo executa um `INSERT` restaurando a linha.
 
-The trigger only writes a change when at least one column actually changed (`OLD` vs `NEW` comparison), so no-op writes are not recorded.
+O trigger só escreve uma mudança quando pelo menos uma coluna realmente mudou (comparação `OLD` vs `NEW`), então escritas sem alteração não são registradas.
 
-## Primary database vs. history database
+## Banco primário vs. banco de histórico
 
-- **Primary database**: the application schema where your data lives (`DB_NAME`).
-- **History database**: schema `revertdb` on the same server, holding `changes`, `changesets`, and `tracked_tables`.
+- **Banco primário**: o schema de aplicação onde seus dados vivem (`DB_NAME`).
+- **Banco de histórico**: schema `revertdb` no mesmo servidor, mantendo `changes`, `changesets` e `tracked_tables`.
 
-The history schema is created automatically by the library during `track()`.
+O schema de histórico é criado automaticamente pela biblioteca durante o `track()`.
 
-## Undo guarantees
+## Garantias do undo
 
-- Undo is **atomic**: the compensating statement and the history bookkeeping (`reverted_at_us`) commit together or not at all.
-- Before applying, undo checks for conflicts (`ALREADY_REVERTED`, `TABLE_MISSING`, `UNTRACKED_TABLE`, `ROW_MISSING`, `ROW_EXISTS`, `STATE_DIVERGED`).
-- On conflict, **nothing is mutated**; `ConflictError` is thrown.
-- `strategy: 'force'` opts in to bypassing divergence checks.
+- O undo é **atômico**: a instrução compensatória e o histórico (`reverted_at_us`) commitam juntos ou não commitam.
+- Antes de aplicar, o undo verifica conflitos (`ALREADY_REVERTED`, `TABLE_MISSING`, `UNTRACKED_TABLE`, `ROW_MISSING`, `ROW_EXISTS`, `STATE_DIVERGED`).
+- Em conflito, **nada é mutado**; é lançado o `ConflictError`.
+- `strategy: 'force'` aceita contornar as verificações de divergência.
 
-## Limitations
+## Limitações
 
-- MySQL 8.4 / InnoDB only.
-- Cascaded foreign-key actions are not captured (MySQL behavior).
-- Session variables do not cross pooled connections (handled by change sets).
+- Apenas MySQL 8.4 / InnoDB.
+- Ações de foreign key em cascata não são capturadas (comportamento do MySQL).
+- Variáveis de sessão não cruzam conexões pooled (tratado por change sets).
 
-**Next:** [Configuration](configuration).
+**Próximo:** [Configuração](configuration).

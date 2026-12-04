@@ -1,31 +1,31 @@
 ---
 title: 'Scripts'
-description: 'npm scripts provided by RevertDB.'
+description: 'Scripts npm disponíveis no repositório RevertDB.'
 ---
 
-The following npm scripts are available in the repository.
+Os seguintes scripts npm estão disponíveis no repositório.
 
-| Script                     | Description                                                     |
-| -------------------------- | --------------------------------------------------------------- |
-| `npm run build`            | Build the package with `tsup`.                                  |
-| `npm run typecheck`        | TypeScript type check.                                          |
-| `npm run lint`             | ESLint.                                                         |
-| `npm run format`           | Prettier write.                                                 |
-| `npm run format:check`     | Prettier check.                                                 |
-| `npm run test`             | Run the test suite.                                             |
-| `npm run test:watch`       | Watch mode.                                                     |
-| `npm run test:db:up`       | Start the MySQL test container.                                 |
-| `npm run test:db:down`     | Stop the MySQL test container.                                  |
-| `npm run verify`           | Aggregate gate: typecheck + lint + format:check + test + build. |
-| `npm run prepublishOnly`   | Runs the full verify gate before publish.                       |
-| `npm run example:basic`    | Run the basic example.                                          |
-| `npm run example:conflict` | Run the conflict example.                                       |
-| `npm run track`            | Run the tracking CLI.                                           |
-| `npm run undo`             | Run the undo CLI.                                               |
+| Script                     | Descrição                                                      |
+| -------------------------- | -------------------------------------------------------------- |
+| `npm run build`            | Build do pacote com `tsup`.                                    |
+| `npm run typecheck`        | TypeScript type check.                                         |
+| `npm run lint`             | ESLint.                                                        |
+| `npm run format`           | Prettier write.                                                |
+| `npm run format:check`     | Prettier check.                                                |
+| `npm run test`             | Run a suíte de testes.                                         |
+| `npm run test:watch`       | Watch mode.                                                    |
+| `npm run test:db:up`       | Start o container MySQL de testes.                             |
+| `npm run test:db:down`     | Stop o container MySQL de testes.                              |
+| `npm run verify`           | Gate agregado: typecheck + lint + format:check + test + build. |
+| `npm run prepublishOnly`   | Roda o gate completo antes do publish.                         |
+| `npm run example:basic`    | Run o exemplo básico.                                          |
+| `npm run example:conflict` | Run o exemplo de conflito.                                     |
+| `npm run track`            | Run a CLI de tracking.                                         |
+| `npm run undo`             | Run a CLI de undo.                                             |
 
 ## Verify
 
-`npm run verify` is the canonical local gate and is also used as `prepublishOnly`.
+`npm run verify` é o gate local canônico e também é usado como `prepublishOnly`.
 
 ```bash
 npm run verify

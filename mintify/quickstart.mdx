@@ -1,25 +1,25 @@
 ---
 title: 'Quickstart'
-description: 'Capture your first database change and undo it in minutes.'
+description: 'Capture sua primeira mudança no banco de dados e faça o undo em minutos.'
 ---
 
-This guide takes you from zero to a captured `UPDATE` and its undo, using a real MySQL database.
+Este guia leva você do zero a um `UPDATE` capturado e seu undo, usando um MySQL real.
 
-## Prerequisites
+## Pré-requisitos
 
-- Node.js 20 or newer.
-- A running MySQL 8.4+ server (InnoDB).
-- The connecting MySQL user has the privileges described in [Installation](installation) and [Configuration](configuration).
+- Node.js 20 ou mais novo.
+- Um servidor MySQL 8.4+ em execução (InnoDB).
+- O usuário MySQL que faz a conexão tem os privilégios descritos na [Instalação](installation) e na [Configuração](configuration).
 
-## 1. Install
+## 1. Instalar
 
 ```bash
 npm install revertdb
 ```
 
-## 2. Configure the connection
+## 2. Configurar a conexão
 
-Create an environment file (`.env`) or set environment variables directly.
+Crie um arquivo de ambiente (`.env`) ou defina as variáveis de ambiente diretamente.
 
 ```bash
 DB_HOST=127.0.0.1
@@ -29,7 +29,7 @@ DB_PASSWORD=
 DB_NAME=application
 ```
 
-## 3. Initialize and start tracking
+## 3. Inicializar e iniciar o tracking
 
 ```ts
 import { RevertDB } from 'revertdb';
@@ -47,22 +47,22 @@ const revert = new RevertDB({
 
 await revert.connect();
 
-// Install capture triggers for the tables you care about.
+// Instale os triggers de captura para as tabelas que você se importa.
 await revert.track({ tables: ['users', 'orders'] });
 ```
 
-## 4. Make a change
+## 4. Fazer uma mudança
 
 ```ts
 await revert.getDriver().execute('UPDATE users SET email = ? WHERE id = ?', ['new@example.com', 1]);
 ```
 
-## 5. Inspect the captured change
+## 5. Inspecionar a mudança capturada
 
 ```ts
 const [change] = await revert.history({ table: 'users', recordId: 1 });
 // change.operation === 'UPDATE'
-// change.previousState / change.newState hold the full row images.
+// change.previousState / change.newState guardam as imagens completas da linha.
 ```
 
 ## 6. Undo
@@ -74,8 +74,8 @@ if (preview.canUndo) {
 }
 ```
 
-## 7. Verify
+## 7. Verificar
 
-Check the row in MySQL; the undo restored the previous state and marked the change as reverted.
+Confira a linha no MySQL; o undo restaurou o estado anterior e marcou a mudança como revertida.
 
-**Next:** [Installation](installation) - requirements and privileges.
+**Próximo:** [Instalação](installation) - requisitos e privilégios.
