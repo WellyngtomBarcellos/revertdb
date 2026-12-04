@@ -7,6 +7,10 @@
     "light": "#e5e5e5",
     "dark": "#0f1219"
   },
+  "logo": {
+    "light": "/images/brand-DARK.png",
+    "dark": "/images/brand.png"
+  },
   "icons": {
     "library": "lucide"
   },
@@ -26,17 +30,30 @@
       {
         "group": "Introduction",
         "icon": "book-open",
-        "pages": ["index", "quickstart", "installation", "how-it-works"]
+        "pages": [
+          "index",
+          "quickstart",
+          "installation",
+          "how-it-works"
+        ]
       },
       {
         "group": "Usage",
         "icon": "zap",
-        "pages": ["usage/overview", "usage/capture", "usage/undo", "usage/history", "usage/errors"]
+        "pages": [
+          "usage/overview",
+          "usage/capture",
+          "usage/undo",
+          "usage/history",
+          "usage/errors"
+        ]
       },
       {
         "group": "CLI",
         "icon": "square-terminal",
-        "pages": ["cli"]
+        "pages": [
+          "cli"
+        ]
       },
       {
         "group": "Internals and Operations",
@@ -53,12 +70,18 @@
       {
         "group": "Examples",
         "icon": "code",
-        "pages": ["examples/basic", "examples/undo-delete", "examples/history"]
+        "pages": [
+          "examples/basic",
+          "examples/undo-delete",
+          "examples/history"
+        ]
       },
       {
         "group": "API Reference",
         "icon": "braces",
-        "pages": ["api-reference"]
+        "pages": [
+          "api-reference"
+        ]
       }
     ]
   }
