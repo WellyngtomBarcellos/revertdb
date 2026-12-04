@@ -1,4 +1,4 @@
-/**
+﻿/**
  * RevertDB — undo CLI for changes captured in `revertdb.changes`.
  *
  * Reads DB_* from `.env` (see `.env.example`).
@@ -8,7 +8,9 @@
  *   npm run undo -- --last             preview + undo the most recent active change
  *   npm run undo -- --dry-run <id>     preview only (no mutation)
  *   npm run undo -- --force <id>       bypass divergence checks (explicit opt-in)
- *   npm run undo -- --help
+ *   revert --last                     alias of "undo --last"
+ *   revert --id <change-id>           alias of "undo <change-id>"
+ *   revert --preview [<change-id>]   alias of "undo --dry-run [<change-id>]" (last if omitted)
  */
 import 'dotenv/config';
 import {
@@ -32,29 +34,77 @@ const USAGE = `Usage:
   npm run undo -- --last           preview + undo the most recent active change
   npm run undo -- --dry-run <id>   preview only (no mutation)
   npm run undo -- --force <id>     bypass divergence checks (explicit opt-in)
+  revert --last                    alias of "undo --last"
+  revert --id <change-id>          alias of "undo <change-id>"
+  revert --preview [<change-id>]  alias of "undo --dry-run [<change-id>]" (last if omitted)
 Change ids come from revertdb.changes or revert.history().`;
 
-const args = process.argv.slice(2);
-if (args.includes('--help') || args.includes('-h')) {
+const rawArgs = process.argv.slice(2).filter((arg) => arg !== '--');
+if (rawArgs.includes('--help') || rawArgs.includes('-h')) {
   console.log(USAGE);
   process.exit(0);
 }
-const dryRun = args.includes('--dry-run');
-const force = args.includes('--force');
-const useLast = args.includes('--last');
-const idArgs = args.filter((arg) => !arg.startsWith('--'));
+let args = rawArgs;
+if (args[0] === 'revert') {
+  args = args.slice(1);
+}
 
-if (idArgs.length > 1) {
-  console.error(`Error: expected at most one change id, got: ${idArgs.join(', ')}`);
+const flags = new Set();
+const positional = [];
+for (const arg of args) {
+  if (arg === '--dry-run') {
+    flags.add('dryRun');
+  } else if (arg === '--force') {
+    flags.add('force');
+  } else if (arg === '--last') {
+    flags.add('last');
+  } else if (arg === '--preview') {
+    flags.add('preview');
+  } else if (arg === '--id') {
+    flags.add('id');
+  } else if (arg.startsWith('--')) {
+    console.error(`Error: unknown flag "${arg}".`);
+    console.error(USAGE);
+    process.exit(1);
+  } else {
+    positional.push(arg);
+  }
+}
+
+const dryRun = flags.has('dryRun');
+const force = flags.has('force');
+const wantLast = flags.has('last');
+const wantPreview = flags.has('preview');
+const wantId = flags.has('id');
+
+if (positional.length > 1) {
+  console.error(`Error: expected at most one change id, got: ${positional.join(', ')}.`);
   console.error(USAGE);
   process.exit(1);
 }
-if (useLast && idArgs.length === 1) {
+
+let id = undefined;
+if (wantId) {
+  if (positional.length !== 1) {
+    console.error('Error: --id requires a change id.');
+    console.error(USAGE);
+    process.exit(1);
+  }
+  id = positional[0];
+} else if (positional.length === 1) {
+  id = positional[0];
+}
+
+const willPreview = dryRun || wantPreview;
+const useLastTarget = !id && (wantLast || willPreview);
+
+if (wantLast && id) {
   console.error('Error: use either --last or a change id, not both.');
   console.error(USAGE);
   process.exit(1);
 }
-if (!useLast && idArgs.length === 0) {
+
+if (!id && !useLastTarget) {
   console.error('Error: missing change id.');
   console.error(USAGE);
   process.exit(1);
@@ -64,12 +114,12 @@ const revert = new RevertDB({ driver: 'mysql', connection });
 
 function printPreview(preview) {
   const change = preview.change;
-  console.log(`change:    ${change.id}`);
+  console.log(`change:     ${change.id}`);
   console.log(
-    `table:     ${change.schema}.${change.table}  (${change.operation}, pk ${JSON.stringify(change.primaryKey)})`,
+    `table:      ${change.schema}.${change.table}  (${change.operation}, pk ${JSON.stringify(change.primaryKey)})`,
   );
-  console.log(`when:      ${change.timestamp.toISOString()}  by ${change.userId ?? 'unknown'}`);
-  console.log(`would do:  ${preview.compensatingAction} (restore previous_state)`);
+  console.log(`when:       ${change.timestamp.toISOString()}  by ${change.userId ?? 'unknown'}`);
+  console.log(`would do:   ${preview.compensatingAction} (restore previous_state)`);
   if (preview.canUndo) {
     console.log('canUndo:   yes');
   } else {
@@ -108,28 +158,29 @@ function fail(error) {
 async function main() {
   await revert.connect();
 
-  let id = idArgs[0];
-  if (useLast) {
+  let targetId = id;
+  if (!targetId) {
     const [last] = await revert.history({ activeOnly: true, limit: 1 });
     if (!last) {
       throw new UndoNotFoundError('there is no active change to undo');
     }
-    id = last.id;
+    targetId = last.id;
   }
 
-  const preview = await revert.preview(id);
+  const preview = await revert.preview(targetId);
   printPreview(preview);
 
-  if (dryRun) {
+  if (willPreview) {
     console.log('\ndry run — nothing was changed.');
     return;
   }
+
   if (!preview.canUndo && !force) {
     throw new ConflictError(preview.conflict);
   }
 
-  const result = await revert.undo(id, force ? { strategy: 'force' } : undefined);
-  const after = await revert.getChange(id);
+  const result = await revert.undo(targetId, force ? { strategy: 'force' } : undefined);
+  const after = await revert.getChange(targetId);
   const revertedAt = after.revertedAt ?? new Date();
   console.log(`\nreverted at ${revertedAt.toISOString()} via ${result.compensatingAction}.`);
 }
