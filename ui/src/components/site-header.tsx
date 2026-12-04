@@ -38,6 +38,7 @@ interface Props {
   onRefresh: () => void
   onSelectTable: (table: string | undefined) => void
   onOpenFilters: () => void
+  view?: string
 }
 
 export function SiteHeader({
@@ -48,6 +49,7 @@ export function SiteHeader({
   onRefresh,
   onSelectTable,
   onOpenFilters,
+  view,
 }: Props) {
   const { theme, setTheme } = useTheme()
 
@@ -130,7 +132,9 @@ export function SiteHeader({
                   </BreadcrumbPage>
                 </>
               ) : (
-                <BreadcrumbPage>Histórico</BreadcrumbPage>
+                <BreadcrumbPage>
+                  {view === "settings" ? "Configurações" : "Histórico"}
+                </BreadcrumbPage>
               )}
             </BreadcrumbItem>
           </BreadcrumbList>

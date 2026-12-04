@@ -81,4 +81,16 @@ export const api = {
       method: "POST",
       body: JSON.stringify(strategy ? { strategy } : {}),
     }),
+
+  track: (tables: string[], schema?: string) =>
+    request<{ ok: boolean }>("/api/tables", {
+      method: "POST",
+      body: JSON.stringify({ tables, schema }),
+    }),
+
+  untrack: (tables: string[], schema?: string) =>
+    request<{ ok: boolean }>("/api/tables", {
+      method: "DELETE",
+      body: JSON.stringify({ tables, schema }),
+    }),
 }

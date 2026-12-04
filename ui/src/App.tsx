@@ -30,6 +30,7 @@ import { ChangeDetail, ChangeDetailSkeleton } from "@/components/change-detail"
 import { ChangeList, ChangeListHeader } from "@/components/change-list"
 import { CommandPalette } from "@/components/command-palette"
 import { FiltersDialog } from "@/components/filters"
+import { SettingsPage } from "@/components/settings-page"
 import { SectionCards } from "@/components/section-cards"
 import { SiteHeader } from "@/components/site-header"
 import { useIsMobile } from "@/hooks/use-mobile"
@@ -69,6 +70,7 @@ export default function App() {
   const [commandsOpen, setCommandsOpen] = useState(false)
   const [mobileDetailOpen, setMobileDetailOpen] = useState(false)
   const [filtersOpen, setFiltersOpen] = useState(false)
+  const [view, setView] = useState<"history" | "settings">("history")
 
   const loadChanges = useCallback(async () => {
     setLoading(true)
@@ -226,6 +228,8 @@ export default function App() {
           onSelectTable={(table) => setFilters({ ...filters, table })}
           onRefresh={() => void loadChanges()}
           onOpenCommands={() => setCommandsOpen(true)}
+          activeView={view}
+          onSelectView={setView}
         />
 
         <SidebarInset className="overflow-hidden">
@@ -237,6 +241,7 @@ export default function App() {
             onRefresh={() => void loadChanges()}
             onSelectTable={(table) => setFilters({ ...filters, table })}
             onOpenFilters={() => setFiltersOpen(true)}
+            view={view}
           />
 
           <main className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-4 md:p-6">
@@ -248,42 +253,32 @@ export default function App() {
               </Alert>
             )}
 
-            <SectionCards
-              changes={changes}
-              tables={tables.length}
-              health={health}
-            />
-
-            <FiltersDialog
-              filters={filters}
-              tables={tables}
-              onChange={setFilters}
-              onRefresh={() => void loadChanges()}
-              onReset={() => setFilters(DEFAULT_FILTERS)}
-              open={filtersOpen}
-              onOpenChange={setFiltersOpen}
-            />
-
-            {isMobile ? (
-              <div className="flex h-[60vh] min-h-[400px] shrink-0 flex-col overflow-hidden rounded-xl border">
-                <ChangeListHeader count={changes.length} />
-                <div className="min-h-0 flex-1">
-                  <ChangeList
-                    changes={changes}
-                    selectedId={selectedId}
-                    loading={loading}
-                    onSelect={selectChange}
-                    onUndo={handleUndoFromList}
-                  />
-                </div>
-              </div>
+            {view === "settings" ? (
+              <SettingsPage
+                health={health}
+                tables={tables}
+                onRefresh={() => void loadChanges()}
+              />
             ) : (
-              <ResizablePanelGroup
-                orientation="horizontal"
-                className="h-[60vh] min-h-[440px] shrink-0"
-              >
-                <ResizablePanel defaultSize="42" minSize="25">
-                  <div className="flex h-full flex-col overflow-hidden rounded-xl border">
+              <>
+                <SectionCards
+                  changes={changes}
+                  tables={tables.length}
+                  health={health}
+                />
+
+                <FiltersDialog
+                  filters={filters}
+                  tables={tables}
+                  onChange={setFilters}
+                  onRefresh={() => void loadChanges()}
+                  onReset={() => setFilters(DEFAULT_FILTERS)}
+                  open={filtersOpen}
+                  onOpenChange={setFiltersOpen}
+                />
+
+                {isMobile ? (
+                  <div className="flex h-[60vh] min-h-[400px] shrink-0 flex-col overflow-hidden rounded-xl border">
                     <ChangeListHeader count={changes.length} />
                     <div className="min-h-0 flex-1">
                       <ChangeList
@@ -295,16 +290,39 @@ export default function App() {
                       />
                     </div>
                   </div>
-                </ResizablePanel>
+                ) : (
+                  <ResizablePanelGroup
+                    orientation="horizontal"
+                    className="h-[60vh] min-h-[440px] shrink-0"
+                  >
+                    <ResizablePanel defaultSize="42" minSize="25">
+                      <div className="flex h-full flex-col overflow-hidden rounded-xl border">
+                        <ChangeListHeader count={changes.length} />
+                        <div className="min-h-0 flex-1">
+                          <ChangeList
+                            changes={changes}
+                            selectedId={selectedId}
+                            loading={loading}
+                            onSelect={selectChange}
+                            onUndo={handleUndoFromList}
+                          />
+                        </div>
+                      </div>
+                    </ResizablePanel>
 
-                <ResizableHandle withHandle className="mx-2 w-px bg-border" />
+                    <ResizableHandle
+                      withHandle
+                      className="mx-2 w-px bg-border"
+                    />
 
-                <ResizablePanel defaultSize="58" minSize="30">
-                  <div className="h-full overflow-hidden rounded-xl border">
-                    {detailNode}
-                  </div>
-                </ResizablePanel>
-              </ResizablePanelGroup>
+                    <ResizablePanel defaultSize="58" minSize="30">
+                      <div className="h-full overflow-hidden rounded-xl border">
+                        {detailNode}
+                      </div>
+                    </ResizablePanel>
+                  </ResizablePanelGroup>
+                )}
+              </>
             )}
           </main>
         </SidebarInset>

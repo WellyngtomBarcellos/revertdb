@@ -53,6 +53,8 @@ interface Props {
   onSelectTable: (table: string | undefined) => void
   onRefresh: () => void
   onOpenCommands: () => void
+  activeView: string
+  onSelectView: (view: "history" | "settings") => void
 }
 
 export function AppSidebar({
@@ -63,6 +65,8 @@ export function AppSidebar({
   onSelectTable,
   onRefresh,
   onOpenCommands,
+  activeView,
+  onSelectView,
 }: Props) {
   const { theme, setTheme } = useTheme()
   const connected = health?.connected ?? false
@@ -118,6 +122,16 @@ export function AppSidebar({
                   <span className="text-xs">⌘</span>K
                 </kbd>
               </SidebarMenuBadge>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                isActive={activeView === "settings"}
+                tooltip="Configurações"
+                onClick={() => onSelectView("settings")}
+              >
+                <Settings2Icon />
+                <span>Configurações</span>
+              </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarGroup>

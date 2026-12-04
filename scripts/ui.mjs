@@ -204,6 +204,34 @@ async function handleApi(req, res, url) {
     return sendJson(res, 200, await revert.listTracked());
   }
 
+  if (method === 'POST' && pathname === '/api/tables') {
+    const body = await readJson(req);
+    const tables = Array.isArray(body?.tables)
+      ? body.tables.filter((t) => typeof t === 'string' && t.trim().length > 0)
+      : [];
+    const schema =
+      typeof body?.schema === 'string' && body.schema.trim().length > 0
+        ? body.schema.trim()
+        : undefined;
+    await ensureConnected();
+    await revert.track({ tables, schema });
+    return sendJson(res, 200, { ok: true });
+  }
+
+  if (method === 'DELETE' && pathname === '/api/tables') {
+    const body = await readJson(req);
+    const tables = Array.isArray(body?.tables)
+      ? body.tables.filter((t) => typeof t === 'string' && t.trim().length > 0)
+      : [];
+    const schema =
+      typeof body?.schema === 'string' && body.schema.trim().length > 0
+        ? body.schema.trim()
+        : undefined;
+    await ensureConnected();
+    await revert.untrack(tables, schema);
+    return sendJson(res, 200, { ok: true });
+  }
+
   if (method === 'GET' && pathname === '/api/changes') {
     await ensureConnected();
     return sendJson(res, 200, await revert.history(parseHistoryQuery(url.searchParams)));
