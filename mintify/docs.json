@@ -1,0 +1,65 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "RevertDB",
+  "colors": {
+    "primary": "#2563eb",
+    "light": "#e5e5e5",
+    "dark": "#0f1219"
+  },
+  "icons": {
+    "library": "lucide"
+  },
+  "fonts": {
+    "family": "Poppins",
+    "weight": 500
+  },
+  "background": {
+    "decoration": "grid",
+    "color": {
+      "light": "#e5e5e5",
+      "dark": "#0c0d11"
+    }
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Introduction",
+        "icon": "book-open",
+        "pages": ["index", "quickstart", "installation", "how-it-works"]
+      },
+      {
+        "group": "Usage",
+        "icon": "zap",
+        "pages": ["usage/overview", "usage/capture", "usage/undo", "usage/history", "usage/errors"]
+      },
+      {
+        "group": "CLI",
+        "icon": "square-terminal",
+        "pages": ["cli"]
+      },
+      {
+        "group": "Internals and Operations",
+        "icon": "settings",
+        "pages": [
+          "scripts",
+          "advanced/production",
+          "advanced/performance",
+          "troubleshooting",
+          "security",
+          "glossary"
+        ]
+      },
+      {
+        "group": "Examples",
+        "icon": "code",
+        "pages": ["examples/basic", "examples/undo-delete", "examples/history"]
+      },
+      {
+        "group": "API Reference",
+        "icon": "braces",
+        "pages": ["api-reference"]
+      }
+    ]
+  }
+}
