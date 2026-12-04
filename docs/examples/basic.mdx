@@ -1,6 +1,6 @@
 ﻿---
-title: "Basic Example"
-description: "Capture and undo a change end-to-end."
+title: 'Basic Example'
+description: 'Capture and undo a change end-to-end.'
 ---
 
 # Basic Example
@@ -10,7 +10,13 @@ import { RevertDB } from 'revertdb';
 
 const revert = new RevertDB({
   driver: 'mysql',
-  connection: { host: '127.0.0.1', port: 3306, user: 'app', password: 'secret', database: 'application' },
+  connection: {
+    host: '127.0.0.1',
+    port: 3306,
+    user: 'app',
+    password: 'secret',
+    database: 'application',
+  },
 });
 
 await revert.connect();

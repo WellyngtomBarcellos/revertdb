@@ -1,6 +1,6 @@
 ﻿---
-title: "Quickstart"
-description: "Capture your first database change and undo it in minutes."
+title: 'Quickstart'
+description: 'Capture your first database change and undo it in minutes.'
 ---
 
 # Quickstart
@@ -56,10 +56,7 @@ await revert.track({ tables: ['users', 'orders'] });
 ## 4. Make a change
 
 ```ts
-await revert.getDriver().execute(
-  'UPDATE users SET email = ? WHERE id = ?',
-  ['new@example.com', 1],
-);
+await revert.getDriver().execute('UPDATE users SET email = ? WHERE id = ?', ['new@example.com', 1]);
 ```
 
 ## 5. Inspect the captured change

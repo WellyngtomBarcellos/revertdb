@@ -1,23 +1,23 @@
 ﻿---
-title: "Errors"
-description: "Error handling in RevertDB."
+title: 'Errors'
+description: 'Error handling in RevertDB.'
 ---
 
 # Errors
 
 All errors extend `RevertDBError`.
 
-| Class | Code |
-| --- | --- |
-| `RevertDBError` | base |
-| `ConfigurationError` | `E_CONFIG` |
-| `ValidationError` | `E_VALIDATION` |
-| `ConnectionError` | `E_CONNECTION` |
-| `QueryError` | `E_QUERY` |
-| `TrackingError` | `E_TRACKING` |
+| Class                | Code                |
+| -------------------- | ------------------- |
+| `RevertDBError`      | base                |
+| `ConfigurationError` | `E_CONFIG`          |
+| `ValidationError`    | `E_VALIDATION`      |
+| `ConnectionError`    | `E_CONNECTION`      |
+| `QueryError`         | `E_QUERY`           |
+| `TrackingError`      | `E_TRACKING`        |
 | `TableNotFoundError` | `E_TABLE_NOT_FOUND` |
-| `ConflictError` | `E_CONFLICT` |
-| `UndoNotFoundError` | `E_UNDO_NOT_FOUND` |
+| `ConflictError`      | `E_CONFLICT`        |
+| `UndoNotFoundError`  | `E_UNDO_NOT_FOUND`  |
 
 ```ts
 import { RevertDB, ConflictError, UndoNotFoundError } from 'revertdb';

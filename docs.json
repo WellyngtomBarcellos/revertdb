@@ -10,12 +10,7 @@
       {
         "group": "Introduction",
         "icon": "book-open",
-        "pages": [
-          "docs/index",
-          "docs/quickstart",
-          "docs/installation",
-          "docs/how-it-works"
-        ]
+        "pages": ["docs/index", "docs/quickstart", "docs/installation", "docs/how-it-works"]
       },
       {
         "group": "Usage",
@@ -31,9 +26,7 @@
       {
         "group": "CLI",
         "icon": "square-terminal",
-        "pages": [
-          "docs/cli"
-        ]
+        "pages": ["docs/cli"]
       },
       {
         "group": "Internals and Operations",
@@ -50,18 +43,12 @@
       {
         "group": "Examples",
         "icon": "code",
-        "pages": [
-          "docs/examples/basic",
-          "docs/examples/undo-delete",
-          "docs/examples/history"
-        ]
+        "pages": ["docs/examples/basic", "docs/examples/undo-delete", "docs/examples/history"]
       },
       {
         "group": "API Reference",
         "icon": "braces",
-        "pages": [
-          "docs/api-reference"
-        ]
+        "pages": ["docs/api-reference"]
       }
     ]
   }
