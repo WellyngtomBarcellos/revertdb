@@ -29,7 +29,7 @@ import { AppSidebar } from "@/components/app-sidebar"
 import { ChangeDetail, ChangeDetailSkeleton } from "@/components/change-detail"
 import { ChangeList, ChangeListHeader } from "@/components/change-list"
 import { CommandPalette } from "@/components/command-palette"
-import { Filters } from "@/components/filters"
+import { FiltersDialog } from "@/components/filters"
 import { SectionCards } from "@/components/section-cards"
 import { SiteHeader } from "@/components/site-header"
 import { useIsMobile } from "@/hooks/use-mobile"
@@ -68,6 +68,7 @@ export default function App() {
   const [loadError, setLoadError] = useState<string | null>(null)
   const [commandsOpen, setCommandsOpen] = useState(false)
   const [mobileDetailOpen, setMobileDetailOpen] = useState(false)
+  const [filtersOpen, setFiltersOpen] = useState(false)
 
   const loadChanges = useCallback(async () => {
     setLoading(true)
@@ -235,6 +236,7 @@ export default function App() {
             onOpenCommands={() => setCommandsOpen(true)}
             onRefresh={() => void loadChanges()}
             onSelectTable={(table) => setFilters({ ...filters, table })}
+            onOpenFilters={() => setFiltersOpen(true)}
           />
 
           <main className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-4 md:p-6">
@@ -252,12 +254,14 @@ export default function App() {
               health={health}
             />
 
-            <Filters
+            <FiltersDialog
               filters={filters}
               tables={tables}
               onChange={setFilters}
               onRefresh={() => void loadChanges()}
               onReset={() => setFilters(DEFAULT_FILTERS)}
+              open={filtersOpen}
+              onOpenChange={setFiltersOpen}
             />
 
             {isMobile ? (

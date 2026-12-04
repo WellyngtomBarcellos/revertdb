@@ -4,6 +4,7 @@ import {
   MoonIcon,
   RefreshCwIcon,
   SearchIcon,
+  SlidersHorizontalIcon,
   SunIcon,
 } from "lucide-react"
 import {
@@ -36,6 +37,7 @@ interface Props {
   onOpenCommands: () => void
   onRefresh: () => void
   onSelectTable: (table: string | undefined) => void
+  onOpenFilters: () => void
 }
 
 export function SiteHeader({
@@ -45,6 +47,7 @@ export function SiteHeader({
   onOpenCommands,
   onRefresh,
   onSelectTable,
+  onOpenFilters,
 }: Props) {
   const { theme, setTheme } = useTheme()
 
@@ -146,6 +149,16 @@ export function SiteHeader({
           <kbd className="pointer-events-none ml-1 inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
             ⌘K
           </kbd>
+        </Button>
+
+        <Button
+          variant="outline"
+          size="sm"
+          className="gap-2 text-muted-foreground"
+          onClick={onOpenFilters}
+        >
+          <SlidersHorizontalIcon />
+          Filtros
         </Button>
 
         <Button
