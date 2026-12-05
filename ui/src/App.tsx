@@ -84,6 +84,14 @@ export default function App() {
     }
   }, [filters])
 
+  const refreshTables = useCallback(async () => {
+    try {
+      setTables(await api.tables())
+    } catch {
+      /* tabela indisponível */
+    }
+  }, [])
+
   const loadDetail = useCallback(async (id: string) => {
     setDetailLoading(true)
     try {
@@ -257,7 +265,10 @@ export default function App() {
               <SettingsPage
                 health={health}
                 tables={tables}
-                onRefresh={() => void loadChanges()}
+                onRefresh={() => {
+                  void loadChanges()
+                  void refreshTables()
+                }}
               />
             ) : (
               <>
