@@ -71,6 +71,7 @@ export default function App() {
   const [mobileDetailOpen, setMobileDetailOpen] = useState(false)
   const [filtersOpen, setFiltersOpen] = useState(false)
   const [view, setView] = useState<"history" | "settings">("history")
+  const [autoRefresh] = useState(true)
 
   const loadChanges = useCallback(async () => {
     setLoading(true)
@@ -130,6 +131,14 @@ export default function App() {
   useEffect(() => {
     void loadChanges()
   }, [loadChanges])
+
+  useEffect(() => {
+    if (!autoRefresh) return
+    const id = setInterval(() => {
+      void loadChanges()
+    }, 30_000)
+    return () => clearInterval(id)
+  }, [autoRefresh, loadChanges])
 
   useEffect(() => {
     if (selectedId) void loadDetail(selectedId)
